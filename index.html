@@ -1,1009 +1,725 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>শাকিল টেলিকম - ডিসপ্লে ও ব্যাটারি কম্প্যাটিবিলিটি</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
-    <style>
-        :root {
-            --primary-color: #004d99;
-            --primary-dark: #003366;
-            --accent-color: #ff8c00;
-            --text-light: #f8f8f8;
-            --text-dark: #2c3e50;
-            --bg-body: #ecf0f1;
-            --card-bg: #ffffff;
-            --google-color: #4285F4;
-            --footer-bg: #2c3e50;
-            --footer-text: #ecf0f1;
-            --footer-shadow: 0 -5px 15px rgba(0, 0, 0, 0.25);
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-body);
-            color: var(--text-dark);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            background-color: var(--card-bg);
-            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
-            min-height: 100vh;
-            position: relative;
-            padding-bottom: 75px;
-        }
-
-        header {
-            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-            color: var(--text-light);
-            padding: 15px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-        }
-
-        .logo h1 {
-            margin: 0;
-            font-size: 1.55em;
-            font-weight: 800;
-            letter-spacing: 0.3px;
-        }
-
-        .logo span {
-            display: block;
-            font-size: 0.72em;
-            font-weight: 500;
-            color: #ffd599;
-            margin-top: 2px;
-        }
-
-        .contact-info {
-            text-align: right;
-        }
-
-        .contact-info p {
-            margin: 0 0 3px 0;
-            font-size: 0.78em;
-            font-weight: 500;
-            color: #dcdcdc;
-        }
-        
-        .call-button {
-            background-color: var(--accent-color);
-            color: white;
-            padding: 6px 11px;
-            border-radius: 6px;
-            font-weight: 700;
-            font-size: 0.9em;
-            text-decoration: none;
-            transition: background-color 0.25s, transform 0.2s;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            border: none;
-            cursor: pointer;
-        }
-
-        .call-button:hover {
-            background-color: #e67e00;
-            transform: translateY(-1px);
-        }
-
-        nav {
-            background-color: #fcfcfc;
-            padding: 12px 10px;
-            display: flex;
-            justify-content: space-around;
-            gap: 8px;
-            border-bottom: 3px solid var(--accent-color);
-        }
-        
-        .nav-btn {
-            padding: 10px 10px;
-            border: 2px solid var(--primary-color);
-            background-color: white;
-            color: var(--primary-color);
-            cursor: pointer;
-            font-size: 0.9em;
-            font-weight: 700;
-            border-radius: 10px;
-            transition: all 0.25s ease;
-            flex: 1;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .nav-btn.active {
-            background-color: var(--primary-color);
-            color: var(--text-light);
-            border-color: var(--primary-color);
-            box-shadow: 0 5px 12px rgba(0, 77, 153, 0.3);
-            transform: translateY(-2px);
-        }
-
-        main {
-            padding: 25px 20px;
-        }
-
-        #search-input-area {
-            margin-bottom: 16px;
-            border-radius: 40px;
-            overflow: hidden;
-            width: 100%;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
-            border: 2px solid #dfe6e9;
-            transition: border-color 0.25s;
-        }
-
-        #search-input-area:focus-within {
-            border-color: var(--primary-color);
-        }
-        
-        #search-input {
-            padding: 14px 22px;
-            width: 100%;
-            box-sizing: border-box;
-            border: none;
-            font-size: 1.05em;
-            outline: none;
-            background-color: #fcfcfc;
-            color: var(--text-dark);
-        }
-        
-        #search-input::placeholder {
-            color: #95a5a6;
-            font-size: 0.95em;
-        }
-
-        #search-button-area {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        #search-button {
-            padding: 13px 24px;
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            cursor: pointer;
-            font-size: 1.05em;
-            font-weight: 700;
-            transition: background-color 0.25s, transform 0.2s;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            max-width: 190px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
-        }
-        
-        #search-button:hover:not(:disabled) {
-            background-color: var(--primary-dark);
-            transform: translateY(-1px);
-        }
-
-        #search-button:disabled {
-            opacity: 0.75;
-            cursor: not-allowed;
-        }
-
-        /* --- ২ সেকেন্ডের স্টাইলিশ অ্যানিমেশন লোডার --- */
-        #stylish-loader {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 28px 15px;
-            margin: 15px 0 22px 0;
-            background: linear-gradient(145deg, #f8fbff, #eef4fa);
-            border: 1px solid #d6e4f0;
-            border-radius: 14px;
-            box-shadow: 0 6px 18px rgba(0, 77, 153, 0.1);
-        }
-
-        .loader-ring-wrap {
-            position: relative;
-            width: 56px;
-            height: 56px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .loader-ring {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            border: 4px solid transparent;
-            border-top-color: var(--primary-color);
-            border-right-color: var(--accent-color);
-            animation: spinRing 0.85s linear infinite;
-        }
-
-        .loader-pulse {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            background: rgba(255, 140, 0, 0.15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary-color);
-            font-size: 0.95em;
-            animation: pulseIcon 0.9s ease-in-out infinite alternate;
-        }
-
-        .loader-text {
-            margin-top: 12px;
-            font-size: 0.95em;
-            font-weight: 700;
-            color: var(--primary-color);
-            letter-spacing: 0.3px;
-        }
-
-        .loader-dots::after {
-            content: '';
-            animation: dotsAnim 1.2s steps(4, end) infinite;
-        }
-
-        @keyframes spinRing {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        @keyframes pulseIcon {
-            0% { transform: scale(0.9); }
-            100% { transform: scale(1.12); }
-        }
-
-        @keyframes dotsAnim {
-            0% { content: ''; }
-            25% { content: '.'; }
-            50% { content: '..'; }
-            75% { content: '...'; }
-            100% { content: ''; }
-        }
-
-        /* --- রেজাল্ট স্টাইল --- */
-        #results-title {
-            font-size: 1.25em;
-            color: var(--text-dark);
-            margin-top: 0;
-            margin-bottom: 15px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #ecf0f1;
-        }
-
-        .combo-result {
-            background-color: var(--card-bg);
-            border: 1px solid #e0e6ed;
-            border-left: 5px solid var(--primary-color);
-            margin-bottom: 18px;
-            padding: 16px;
-            border-radius: 10px;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
-            transition: all 0.2s;
-        }
-        
-        .combo-result:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
-        }
-
-        .combo-result h3 {
-            color: var(--primary-color);
-            font-size: 1.2em;
-            border-bottom: 1px dashed #e2e8f0;
-            padding-bottom: 7px;
-            margin-top: 0;
-            margin-bottom: 10px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .count-badge {
-            display: inline-block;
-            background-color: #fff3e0;
-            color: #d35400;
-            border: 1px solid #ffcc80;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.85em;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-        
-        .compatibility-list strong {
-            color: var(--text-dark);
-            font-weight: 700;
-        }
-
-        .compatibility-list {
-            font-size: 0.92em;
-            line-height: 1.65;
-            padding: 10px 12px;
-            margin-top: 8px;
-            background-color: #f8fafc;
-            border-radius: 8px;
-            border: 1px solid #edf2f7;
-            white-space: pre-wrap;
-            word-break: break-word;
-        }
-        
-        .match-info {
-            font-size: 0.9em;
-            color: #4a5568;
-            margin: 0 0 8px 0;
-        }
-
-        .coming-soon-box {
-            text-align: center;
-            padding: 28px 18px;
-            background: linear-gradient(145deg, #f8fbff, #fff9f0);
-            border: 2px dashed var(--accent-color);
-            border-radius: 12px;
-            color: var(--text-dark);
-        }
-
-        .coming-soon-box i {
-            font-size: 2em;
-            color: var(--accent-color);
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        .coming-soon-box h3 {
-            margin: 4px 0 6px 0;
-            color: var(--primary-color);
-            font-size: 1.25em;
-        }
-
-        .coming-soon-box p {
-            margin: 0;
-            color: #4a5568;
-            font-size: 0.95em;
-        }
-
-        footer {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            max-width: 600px;
-            margin: 0 auto;
-            background-color: var(--footer-bg);
-            color: var(--footer-text);
-            padding: 8px 18px;
-            text-align: center;
-            font-size: 0.88em;
-            width: 100%;
-            box-sizing: border-box;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: var(--footer-shadow);
-            z-index: 1000;
-        }
-        
-        footer p {
-            margin: 0;
-            font-weight: 600;
-            opacity: 0.95;
-            font-size: 0.86em;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .footer-actions {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-        }
-
-        .whatsapp-link {
-            color: #ffffff;
-            text-decoration: none;
-            background-color: #25D366;
-            border-radius: 50%;
-            transition: background-color 0.25s, transform 0.2s;
-            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 30px;
-            height: 30px;
-            font-size: 1.12em;
-        }
-
-        .whatsapp-link:hover {
-            background-color: #1ebe5d;
-            transform: scale(1.1);
-        }
-        
-        .facebook-link {
-            color: var(--footer-text);
-            text-decoration: none;
-            background-color: #1877F2;
-            border-radius: 50%;
-            transition: background-color 0.25s, transform 0.2s;
-            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 30px;
-            height: 30px;
-            font-size: 1.1em;
-        }
-        
-        .facebook-link:hover {
-            background-color: #145cb5;
-            transform: scale(1.1);
-        }
-        
-        .initial-message, .error-message, .not-found-message {
-            text-align: center;
-            padding: 20px;
-            border: 1px dashed #cbd5e0;
-            border-radius: 10px;
-            color: #4a5568;
-            background-color: #f8fafc;
-        }
-        
-        .error-message {
-            background-color: #ffeaea;
-            border-color: #e74c3c;
-            color: #c0392b;
-            border-style: solid;
-        }
-
-        .not-found-message {
-            background-color: #fff8e6;
-            border-color: #ff9800;
-            color: #d35400;
-            border-style: solid;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>শাকিল টেলিকম - ডিসপ্লে ও ব্যাটারি কম্প্যাটিবিলিটি</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #004d99;
+      --primary-dark: #003366;
+      --accent-color: #ff8c00;
+      --text-light: #f8f8f8;
+      --text-dark: #2c3e50;
+      --bg-body: #ecf0f1;
+      --card-bg: #ffffff;
+      --google-color: #4285F4;
+      --footer-bg: #2c3e50;
+      --footer-text: #ecf0f1;
+      --footer-shadow: 0 -5px 15px rgba(0, 0, 0, 0.25);
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-body);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: var(--card-bg);
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 75px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+      color: var(--text-light);
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+    .logo h1 {
+      margin: 0;
+      font-size: 1.45em;
+      font-weight: 800;
+    }
+    .logo span {
+      display: block;
+      font-size: 0.78em;
+      font-weight: 500;
+      color: #ffd599;
+      margin-top: 2px;
+    }
+    .contact-info {
+      text-align: right;
+    }
+    .contact-info p {
+      margin: 0 0 4px 0;
+      font-size: 0.75em;
+      color: #dcdcdc;
+    }
+    .call-button {
+      background-color: var(--accent-color);
+      color: white;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+    }
+    nav {
+      background-color: #fcfcfc;
+      padding: 12px 10px;
+      display: flex;
+      justify-content: space-around;
+      gap: 8px;
+      border-bottom: 3px solid var(--accent-color);
+    }
+    .nav-btn {
+      padding: 10px;
+      border: 2px solid var(--primary-color);
+      background-color: white;
+      color: var(--primary-color);
+      cursor: pointer;
+      font-size: 0.9em;
+      font-weight: 700;
+      border-radius: 10px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .nav-btn.active {
+      background-color: var(--primary-color);
+      color: var(--text-light);
+    }
+    main {
+      padding: 25px 20px;
+    }
+    #search-input-area {
+      margin-bottom: 16px;
+      border-radius: 40px;
+      overflow: hidden;
+      width: 100%;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+      border: 2px solid #dfe6e9;
+    }
+    #search-input {
+      padding: 14px 22px;
+      width: 100%;
+      box-sizing: border-box;
+      border: none;
+      font-size: 1.05em;
+      outline: none;
+    }
+    #search-button-area {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    #search-button {
+      padding: 13px 24px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 1.05em;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 190px;
+      border-radius: 10px;
+    }
+    #stylish-loader {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 15px;
+      margin: 15px 0 22px 0;
+      background: linear-gradient(145deg, #f8fbff, #eef4fa);
+      border: 1px solid #d6e4f0;
+      border-radius: 14px;
+    }
+    .loader-ring-wrap {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .loader-ring {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 4px solid transparent;
+      border-top-color: var(--primary-color);
+      border-right-color: var(--accent-color);
+      animation: spinRing 0.85s linear infinite;
+    }
+    .loader-pulse {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 140, 0, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+    }
+    .loader-text {
+      margin-top: 12px;
+      font-size: 0.95em;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+    @keyframes spinRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    #results-title {
+      font-size: 1.2em;
+      margin-top: 0;
+      margin-bottom: 15px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #ecf0f1;
+    }
+    .combo-result {
+      background-color: var(--card-bg);
+      border: 1px solid #e0e6ed;
+      border-left: 5px solid var(--primary-color);
+      margin-bottom: 18px;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    }
+    .combo-result h3 {
+      color: var(--primary-color);
+      font-size: 1.15em;
+      border-bottom: 1px dashed #e2e8f0;
+      padding-bottom: 7px;
+      margin-top: 0;
+    }
+    .count-badge {
+      display: inline-block;
+      background-color: #fff3e0;
+      color: #d35400;
+      border: 1px solid #ffcc80;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .compatibility-list {
+      font-size: 0.92em;
+      line-height: 1.65;
+      padding: 10px 12px;
+      margin-top: 8px;
+      background-color: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #edf2f7;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .match-info {
+      font-size: 0.9em;
+      color: #4a5568;
+      margin: 0 0 8px 0;
+    }
+    .coming-soon-box {
+      text-align: center;
+      padding: 28px 18px;
+      background: linear-gradient(145deg, #f8fbff, #fff9f0);
+      border: 2px dashed var(--accent-color);
+      border-radius: 12px;
+    }
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 8px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--footer-shadow);
+      z-index: 1000;
+    }
+    footer p {
+      margin: 0;
+      font-weight: 600;
+      font-size: 0.86em;
+    }
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .whatsapp-link, .facebook-link {
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+    }
+    .whatsapp-link { background-color: #25D366; }
+    .facebook-link { background-color: #1877F2; }
+    .initial-message, .error-message, .not-found-message {
+      text-align: center;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    .initial-message { border: 1px dashed #cbd5e0; color: #4a5568; background-color: #f8fafc; }
+    .error-message { background-color: #ffeaea; border: 1px solid #e74c3c; color: #c0392b; }
+    .not-found-message { background-color: #fff8e6; border: 1px solid #ff9800; color: #d35400; }
+  </style>
 </head>
 <body>
-<div class="container">
+  <div class="container">
     <header>
-        <div class="logo">
-            <h1>শাকিল টেলিকম</h1>
-            <span>ডিসপ্লে ও ব্যাটারি সাপোর্ট গাইড</span>
-        </div>
-        <div class="contact-info">
-            <p>মোবাইল</p>
-            <a href="tel:01607001300" class="call-button">
-                <i class="fas fa-phone-alt"></i>
-                <span>01607001300</span>
-            </a>
-        </div>
+      <div class="logo">
+        <h1>শাকিল টেলিকম</h1>
+        <span>ডিসপ্লে ও ব্যাটারি সাপোর্ট গাইড</span>
+      </div>
+      <div class="contact-info">
+        <p>সাপোর্ট / অর্ডার</p>
+        <a href="tel:01607001300" class="call-button"><i class="fas fa-phone"></i> 01607001300</a>
+      </div>
     </header>
 
     <nav>
-        <button data-category="display" class="nav-btn active" id="display-btn">
-            <i class="fas fa-tv"></i> ডিসপ্লে
-        </button>
-        <button data-category="battery" class="nav-btn" id="battery-btn">
-            <i class="fas fa-battery-full"></i> ব্যাটারি
-        </button>
-        <button data-category="glass" class="nav-btn" id="glass-btn">
-            <i class="fas fa-shield-alt"></i> গ্লাস
-        </button>
+      <button data-category="display" class="nav-btn active" id="display-btn"><i class="fas fa-tv"></i> ডিসপ্লে</button>
+      <button data-category="battery" class="nav-btn" id="battery-btn"><i class="fas fa-battery-full"></i> ব্যাটারি</button>
+      <button data-category="glass" class="nav-btn" id="glass-btn"><i class="fas fa-shield-alt"></i> গ্লাস</button>
     </nav>
 
     <main id="search-panel">
-        <section id="search-input-area">
-            <input type="text" id="search-input" placeholder="ডিসপ্লে বা ফোনের মডেল দিয়ে সার্চ করুন...">
-        </section>
-
-        <section id="search-button-area">
-            <button id="search-button">
-                <i class="fas fa-search"></i>
-                সার্চ করুন
-            </button>
-        </section>
-
-        <!-- ২ সেকেন্ডের স্টাইলিশ অ্যানিমেশন লোডিং -->
-        <div id="stylish-loader">
-            <div class="loader-ring-wrap">
-                <div class="loader-ring"></div>
-                <div class="loader-pulse">
-                    <i class="fas fa-microchip"></i>
-                </div>
-            </div>
-            <div class="loader-text">কম্প্যাটিবিলিটি চেক করা হচ্ছে<span class="loader-dots"></span></div>
+      <section id="search-input-area">
+        <input type="text" id="search-input" placeholder="ডিসপ্লে বা ফোনের মডেল দিয়ে সার্চ করুন...">
+      </section>
+      <section id="search-button-area">
+        <button id="search-button"><i class="fas fa-search"></i> সার্চ করুন</button>
+      </section>
+      <div id="stylish-loader">
+        <div class="loader-ring-wrap">
+          <div class="loader-ring"></div>
+          <div class="loader-pulse"><i class="fas fa-microchip"></i></div>
         </div>
-
-        <section id="results-area">
-            <h2 id="results-title">ডিসপ্লে অনুসন্ধান ফলাফল</h2>
-            <div id="results-content">
-                <p class="initial-message"><i class="fas fa-search"></i> ডিসপ্লে বা ফোনের মডেল লিখে সার্চ করুন—একটি ডিসপ্লে বা ব্যাটারি কতগুলো ফোনে কানেক্ট হবে তা দেখতে পাবেন।</p>
-            </div>
-        </section>
+        <div class="loader-text">কম্প্যাটিবিলিটি চেক করা হচ্ছে...</div>
+      </div>
+      <section id="results-area">
+        <h2 id="results-title">ডিসপ্লে অনুসন্ধান ফলাফল</h2>
+        <div id="results-content">
+          <p class="initial-message"><i class="fas fa-search"></i> ডিসপ্লে বা ফোনের মডেল লিখে সার্চ করুন—একটি ডিসপ্লে বা ব্যাটারি কতগুলো ফোনে কানেক্ট হবে তা দেখতে পাবেন।</p>
+        </div>
+      </section>
     </main>
 
     <main id="glass-coming-soon" style="display: none;">
-        <div class="coming-soon-box">
-            <i class="fas fa-hourglass-half"></i>
-            <h3>Coming Soon</h3>
-            <p>গ্লাস প্রোটেক্টর অপশনটি পরবর্তী নতুন আপডেটে যুক্ত করা হবে।</p>
-        </div>
+      <div class="coming-soon-box">
+        <i class="fas fa-hourglass-half"></i>
+        <h3>Coming Soon</h3>
+        <p>গ্লাস প্রোটেক্টর অপশনটি পরবর্তী নতুন আপডেটে যুক্ত করা হবে।</p>
+      </div>
     </main>
 
     <footer>
-        <p>Created by Shakil Telecom</p>
-        <div class="footer-actions">
-            <a href="https://wa.me/8801607001300" target="_blank" class="whatsapp-link" aria-label="WhatsApp Link">
-                <i class="fab fa-whatsapp"></i>
-            </a>
-            <a href="https://www.facebook.com/mr.shakil.jack" target="_blank" class="facebook-link" aria-label="Facebook Link">
-                <i class="fab fa-facebook-f"></i>
-            </a>
-        </div>
+      <p>Created by Shakil Telecom</p>
+      <div class="footer-actions">
+        <a href="https://wa.me/8801607001300" target="_blank" class="whatsapp-link" aria-label="WhatsApp Link"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.facebook.com/mr.shakil.jack" target="_blank" class="facebook-link" aria-label="Facebook Link"><i class="fab fa-facebook-f"></i></a>
+      </div>
     </footer>
-</div>
+  </div>
 
-<script>
+  <script>
     const DB = {
-        displayCombos: [
-            { 
-                itemType: "ডিসপ্লে", 
-                comboName: "Samsung J2 ইউনিভার্সাল AMOLED কম্বো", 
-                models: [
-                    "Samsung J2 (2015) J200", "Samsung J2 (2016) J210", "Samsung J2 Pro (2018) J250", 
-                    "Samsung J2 Core J260", "Samsung J2 Prime G532", "Samsung J2 Ace G530",
-                    "Samsung J2 4G", "Samsung J5 (2015) J500", "Samsung J7 (2015) J700", "Samsung J1 (2016) J120"
-                ] 
-            },
-            { itemType: "ডিসপ্লে", comboName: "Walton Primo GH11 কম্বো", models: ["Walton Primo GH11", "Walton Primo GH10", "Walton Primo R9"] },
-            { itemType: "ডিসপ্লে", comboName: "Walton Primo RX9 কম্বো", models: ["Walton Primo RX9", "Walton Primo RX8", "Walton Primo S7 Pro"] },
-            { itemType: "ডিসপ্লে", comboName: "Motorola Moto E7 Plus কম্বো", models: ["Motorola Moto E7 Plus", "Moto E7 Power", "Moto G10", "Moto G20", "Moto G30"] },
-            { itemType: "ডিসপ্লে", comboName: "Motorola Edge 30 Fusion কম্বো (OLED Curve)", models: ["Motorola Edge 30 Fusion", "Motorola Edge 40 Neo", "Motorola Edge 50 Fusion"] },
-            { itemType: "ডিসপ্লে", comboName: "Walton Primo S8 কম্বো", models: ["Walton Primo S8", "Walton Primo S8 Mini"] },
-
-            { itemType: "ডিসপ্লে", comboName: "Realme 5 কম্বো", models: ["Realme 5", "Realme 5s", "Realme 5i", "Realme C3", "Realme 10A", "Realme 20A", "Oppo A5 2020", "Oppo A9 2020", "Oppo A31 2020"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme C55 কম্বো", models: ["Realme C55", "Realme 11x 5G", "Realme 11 5G", "Realme C67 5G", "Realme K11x", "Realme N55", "Realme Narzo 60x 5G", "Oppo F23 5G", "Oppo A58 4G", "Oppo A98 5G", "Oppo A1x 5G", "Oppo A79 5G", "OnePlus Nord CE 3 Lite 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme C11 কম্বো", models: ["Realme C11", "Realme C12", "Realme C15", "Realme Q2i 5G", "Realme Narzo 20", "Realme Narzo 30A", "Oppo A15", "Oppo A15s", "Oppo A16e", "Oppo A16k"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo V20 OLED কম্বো", models: ["Vivo V20", "Vivo V23e", "Vivo Y75", "Vivo V21e", "Vivo Y70", "Vivo X50 Lite", "Vivo Y55", "Vivo Y51 OLED", "Vivo V20 2021", "Vivo V21 4G", "Vivo Y73 4G", "Vivo V28", "Vivo Y75 4G", "iQOO Z6 4G"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo V27 5G OLED Curve কম্বো", models: ["Vivo V27 5G", "Vivo S16", "Vivo Y78 Plus", "Vivo V29e", "Vivo V29 Lite 5G", "Vivo V200 Pro", "Vivo T2 Pro 5G", "Vivo V27 Pro 5G", "Vivo V29 SE 5G", "Vivo Y78 5G", "Vivo V30e 5G", "Vivo Y300 Plus 5G", "iQOO Z7 Pro", "Vivo S16 Pro", "Vivo S17e"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme 6 কম্বো", models: ["Realme 6", "Realme 6i", "Realme 7", "Realme 6s", "Realme Narzo 20 Pro", "Realme Narzo 30"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme XT কম্বো", models: ["Realme XT", "Realme K5", "Realme K1", "Oppo Reno Z", "Oppo R15x", "Realme X2", "Oppo K1"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme C2 কম্বো", models: ["Realme C2", "Oppo A1k"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo A3S কম্বো", models: ["Oppo A3S", "Oppo A5", "Realme 2", "Realme C1", "Oppo AX5", "Oppo A12e"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo F1s কম্বো", models: ["Oppo F1s", "Oppo A59 Old"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo A18/A57 কম্বো", models: ["Oppo A18", "Oppo A38", "Oppo A59 5G", "Oppo A57 5G", "Oppo A57s", "Oppo A57a", "Oppo A77", "Oppo A77s", "Oppo K10 5G", "Oppo A17", "Oppo A17k", "Oppo A57 2020", "Oppo A58 5G", "Oppo A78 5G", "OnePlus Nord N20 SE", "Oppo A58x 5G", "Oppo A56s 5G", "Oppo A57e", "Oppo A2x 5G", "Oppo A3b", "Oppo A1x 5G", "Oppo A2m 5G", "OnePlus Nord N300 5G", "Oppo A77 5G", "Oppo A57 New"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme 2 Pro কম্বো", models: ["Realme 2 Pro", "Realme U1", "Oppo F9", "Oppo F9 Pro"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo A53 কম্বো", models: ["Oppo A53", "Oppo A53s", "Oppo A53 2020", "Oppo A54 4G", "Oppo A55 4G", "Oppo A11s", "Realme Narzo 20", "Realme 7i", "Oppo A33", "Oppo A54", "Oppo A32", "Realme C17", "OnePlus Nord N100"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme Narzo N53 কম্বো", models: ["Realme Narzo N53", "Realme C53", "Realme C51", "Realme Note 50", "Realme Note 60"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme C30 কম্বো", models: ["Realme C30", "Realme C30s", "Realme C33", "Realme Narzo 50i Prime", "Realme C30f"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme C25/A16 কম্বো", models: ["Realme C25", "Realme C25s", "Realme Narzo 50A", "Oppo A16", "Oppo A16s", "Oppo A54s", "Oppo A53s 5G", "Oppo A55 5G", "Oppo A56 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme C20 কম্বো", models: ["Realme C20", "Realme C11 2021", "Realme Narzo 50i", "Realme C21"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme Narzo 10A কম্বো", models: ["Realme Narzo 10A", "Realme Narzo 20A"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo A5S কম্বো (Wide)", models: ["Oppo A5S", "Oppo A7", "Oppo A12", "Oppo A11k", "Realme 3", "Realme 3i", "Oppo A21", "Oppo A20", "Oppo A22", "Oppo A24", "CPH2083", "CPH1901", "RMX1825", "RMX1827"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme 8i কম্বো", models: ["Realme 8i", "Realme 9i", "Oppo A96", "Realme Narzo 50", "Oppo K10"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo A52 কম্বো", models: ["Oppo A52", "Oppo A72", "Oppo A92", "Oppo A52 2020", "Oppo A92 2020", "Oppo A72 2020"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme C35 কম্বো", models: ["Realme C35", "Realme Narzo 50A Prime"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme C21Y কম্বো", models: ["Realme C21Y", "Realme C25Y"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo K3 কম্বো", models: ["Oppo K3", "Oppo Reno 2Z", "Oppo Reno 2F", "Realme X"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo A54 5G কম্বো", models: ["Oppo A54 5G", "Oppo A74 5G", "Oppo A93 5G", "Realme Q3", "OnePlus Nord N200"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme 8 5G কম্বো", models: ["Realme 8 5G", "Realme 8s 5G", "Realme Narzo 30 5G", "Oppo A93", "Realme Q3i", "Oppo A93s 5G", "Realme V13 5G", "Oppo K9x", "Realme 9 5G", "RMX3381", "RMX3388", "RMX3241"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo F19/A95 কম্বো (OLED)", models: ["Oppo F19", "Oppo F19 Pro", "Oppo F19s", "Oppo A95 4G", "Oppo A95 5G", "Oppo A94 5G", "Oppo A96 5G", "Oppo Reno 5Z", "Oppo Reno 7Z", "Oppo Reno 6Z", "Oppo Reno 8Z", "Oppo Reno 5F", "Oppo Reno 5 Lite", "Oppo Reno 6 Lite", "Oppo Reno 7 Lite", "Oppo Reno 8 Lite", "Oppo A94 4G", "Oppo A74 4G", "Realme X7", "Realme X7 5G", "Realme 7 Pro", "Realme Q2 5G", "Realme V15", "Oppo Reno 4 SE 5G", "Realme 8", "Realme 8 Pro", "Oppo F21 Pro 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo F15 কম্বো", models: ["Oppo F15", "Oppo F17", "Oppo A73", "Oppo Reno 3", "Oppo A91", "Oppo K7", "Oppo Reno 3 SE", "Find X2 Lite"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme 9i 5G কম্বো", models: ["Realme 9i 5G", "Realme 10 5G", "Realme 10s"] },
-            { itemType: "ডিসপ্লে", comboName: "OnePlus 10R 5G কম্বো", models: ["OnePlus 10R 5G", "OnePlus 10T 5G", "Oppo Reno 8 Pro 5G", "OnePlus Ace", "Realme GT Neo 3"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme 9 Pro 5G কম্বো", models: ["Realme 9 Pro 5G", "Realme 9 Pro", "OnePlus Nord CE 2 Lite 5G", "RMX3471", "CPH2381"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo Reno 7 4G কম্বো (OLED)", models: ["Oppo Reno 7 4G", "Realme 11 4G", "Oppo Reno 7 5G", "Oppo Reno 8 4G", "Oppo Reno 8 5G", "Realme 9 4G", "Realme 9 Pro Plus 5G", "Realme 10 4G", "Oppo F21 Pro 4G", "Oppo F21s Pro 5G", "Oppo Find X5 Lite 5G", "OnePlus Nord CE2 5G", "Oppo A78 4G", "Oppo Reno 8T", "Realme Narzo 7 SE 5G", "Realme Narzo 50 Pro 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme 13 Pro Plus 5G কম্বো", models: ["Realme 13 Pro Plus 5G", "OnePlus Nord CE4 Lite", "Realme 12 4G", "Oppo A60", "Oppo A80", "Realme C65 4G", "Realme C65 5G", "Realme C63 5G", "Oppo A40m", "Realme Narzo N65 5G", "Oppo A3 5G", "Oppo A3x", "Oppo A3x 5G", "Oppo A3 Pro 5G", "Oppo A12x 5G", "Oppo A14x 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme X Super Zoom কম্বো", models: ["Realme X Super Zoom", "Realme X50 5G", "Realme X3"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo A9 কম্বো", models: ["Oppo A9", "Oppo F11", "Oppo A9x"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme C63 4G কম্বো", models: ["Realme C63 4G", "Realme C61", "Realme Narzo N63"] },
-            { itemType: "ডিসপ্লে", comboName: "OnePlus 9R কম্বো", models: ["OnePlus 9R", "OnePlus 8T"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme 1 কম্বো", models: ["Realme 1", "Oppo F5 Youth"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo Reno 12F / Nord CE4 Lite কম্বো", models: ["Oppo Reno 12F 4G", "Oppo Reno 12F 5G", "Realme Narzo 70 Pro", "Oppo F27", "Oppo Reno 12FS 4G", "Oppo Reno 12FS 5G", "Realme 12 Plus", "Realme Narzo 70", "Realme P1 5G", "Realme P3 5G", "Realme Narzo 70 Turbo", "OnePlus Nord CE 4 Lite", "Realme Neo 7X", "Oppo K12x"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo Reno 5 4G কম্বো (OLED)", models: ["Oppo Reno 5 4G", "Oppo Reno 5 5G", "Oppo Reno 6 5G", "Oppo Reno 6 4G", "OnePlus Nord 2 5G", "OnePlus Nord CE 5G", "OnePlus Nord 2T 5G", "Realme GT Master Edition", "Realme X7 Max 5G", "Realme GT Neo 2T 5G", "Realme GT Neo Fast", "Realme Q3 Pro", "Realme GT", "Realme GT Neo", "Find X3 Lite 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme 10 Pro Plus 5G কম্বো (Curve OLED)", models: ["Realme 10 Pro Plus 5G", "Realme 11 Pro 5G", "Realme 11 Pro Plus 5G", "Realme 12 Pro 5G", "Realme 12 Pro Plus 5G", "Realme P1 Pro 5G", "Oppo F27 Pro Plus 5G", "Oppo Reno 11 5G", "Oppo Reno 10 5G", "Oppo Reno 10 Pro 5G", "Oppo Reno 11 Pro 5G", "Oppo Reno 8T 5G", "Realme Narzo 60 Pro 5G", "Oppo Reno 9 5G", "Oppo Reno 9 Pro 5G", "Oppo A1 Pro 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo K12 কম্বো", models: ["Oppo K12", "OnePlus ACE 4", "OnePlus Nord CE 3", "OnePlus Nord CE 4", "Oppo K11", "Oppo Reno 11F", "Oppo F25 Pro 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo A76 কম্বো", models: ["Oppo A76", "Oppo A36"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo K12x / Reno 13F কম্বো", models: ["Oppo K12x", "OnePlus Nord CE4 Lite 5G", "Oppo F27 5G", "Oppo Reno 12F", "Oppo Reno 12FS", "Oppo Reno 12FS 5G", "Oppo Reno 12F 5G", "Realme 12", "Realme 13+ 5G", "Narzo 70 Turbo", "Realme 13 Pro", "Realme 13 4G", "Oppo Reno 13F", "Oppo Reno 13F 5G", "Oppo Reno 14F"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme P3x / C75 কম্বো", models: ["Realme P3x", "Realme 14x", "Realme C75 4G", "Realme C75 5G", "Realme C75x", "Realme 14 5G", "Realme 14 Pro 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo Reno 3 Pro 5G কম্বো", models: ["Oppo Reno 3 Pro 5G", "Oppo Reno 4 Pro 5G", "OnePlus 8", "Oppo Find X2 Neo 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme 12 5G কম্বো", models: ["Realme 12 5G", "Realme 12x 5G", "Realme C67 4G", "Realme Narzo 70x 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo Find X6 কম্বো", models: ["Oppo Find X6", "OnePlus 11R", "OnePlus Ace 2"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme 6 Pro কম্বো", models: ["Realme 6 Pro", "Oppo A92s", "Oppo Reno 4Z 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "OnePlus Nord কম্বো", models: ["OnePlus Nord", "Realme X50 Pro"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme Narzo 30 Pro কম্বো", models: ["Realme Narzo 30 Pro", "Oppo A72 5G", "Oppo A73 5G", "Oppo A53 5G", "Oppo A92 5G"] },
-
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y11 কম্বো", models: ["Vivo Y11", "Vivo Y12", "Vivo Y15", "Vivo Y17", "Vivo U10", "Vivo Y3"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y20 কম্বো", models: ["Vivo Y20", "Vivo Y20G", "Vivo Y12G", "Vivo Y01", "Vivo Y20a", "Vivo Y20t", "Vivo Y20s", "Vivo Y20i", "Vivo Y20sg", "Vivo Y12s", "Vivo Y12a", "Vivo Y20e", "Vivo Y30g", "Vivo Y31s 5G", "Vivo Y15a", "Vivo Y11s", "Vivo Y12d", "Vivo Y15s", "iQOO U1x"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y19 কম্বো", models: ["Vivo Y19", "Vivo U20", "Vivo Y5S", "Vivo U3X", "iQOO Z5i"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y03 কম্বো", models: ["Vivo Y03", "Vivo Y18", "Vivo T3 Lite 5G", "Vivo Y28s 5G", "Vivo Y18e", "Vivo Y18i", "Vivo Y18s", "Vivo Z9 Lite 5G", "Vivo Y28e 5G", "Vivo Y03t"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y22 কম্বো", models: ["Vivo Y22", "Vivo Y17s", "Vivo Y22s", "Vivo Y22 New", "Vivo Y28 5G", "Vivo Y33t", "Vivo Y36i", "Vivo Y36", "Vivo Y12 New"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y91 কম্বো", models: ["Vivo Y91", "Vivo Y91i", "Vivo Y90", "Vivo Y91c", "Vivo Y93", "Vivo Y95", "Vivo Y1S"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y79 কম্বো", models: ["Vivo Y79", "Vivo V7 Plus", "Vivo Y79a"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y02 কম্বো", models: ["Vivo Y02", "Vivo Y02t", "Vivo Y02 New", "Vivo Y02a"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y71 কম্বো", models: ["Vivo Y71", "Vivo Y71i", "Vivo V7"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo S1 কম্বো (OLED)", models: ["Vivo S1", "Vivo S1 Pro", "Vivo Z1x", "Vivo Y7s", "Vivo Y9s"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo V17 কম্বো", models: ["Vivo V17", "Vivo V19 Neo"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Z1 Pro কম্বো", models: ["Vivo Z1 Pro", "Vivo Z5x"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo V28 কম্বো", models: ["Vivo V28", "Vivo Y73", "Vivo V23e 5G", "Vivo Y75 4G"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo T1 Pro কম্বো (OLED)", models: ["Vivo T1 Pro", "Vivo V25e 5G", "Vivo V25 5G", "Vivo V21 5G", "Vivo S15e", "Vivo S9e"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo V11 কম্বো", models: ["Vivo V11", "Vivo V11i", "Vivo Z3i", "Vivo Y97", "Vivo Z3"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y81 কম্বো", models: ["Vivo Y81", "Vivo Y81i", "Vivo Y83", "Vivo Y83 Pro", "Vivo Y81s"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo V9 কম্বো", models: ["Vivo V9", "Vivo V9 Youth", "Vivo V9 Pro", "Vivo Y85"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y21 কম্বো", models: ["Vivo Y21", "Vivo Y21s", "Vivo Y21a", "Vivo Y21e", "Vivo Y21t", "Vivo Y21g", "Vivo Y02s", "Vivo Y16", "Vivo Y30 5G", "Vivo Y15a", "Vivo Y15c", "Vivo Y32", "Vivo Y33 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y51 2020 কম্বো", models: ["Vivo Y51 2020", "Vivo Y31 2020", "Vivo Y73", "Vivo Y72s", "Vivo Y53s", "iQOO Z3", "iQOO U3", "iQOO U3x", "Vivo Y33s", "Vivo Y31", "Vivo Y15a", "Vivo T2x", "Vivo Y72 5G", "Vivo Y55s 5G", "Vivo Y76 5G", "Vivo Y76s 5G", "Vivo Y75 5G", "Vivo Y77 5G", "Vivo Y56 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo T2x 5G কম্বো", models: ["Vivo T2x 5G", "Vivo Y56 New", "Vivo Y55s", "Vivo Y77 5G", "Vivo Y72 5G", "Vivo Y72t", "Vivo Y56 5G", "Vivo Y75 5G", "Vivo T1 5G", "iQOO Z6 5G", "iQOO Z6 Lite 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y27 5G কম্বো", models: ["Vivo Y27 5G", "Vivo Y27s", "Vivo Y35 Plus", "Vivo Y27 4G", "Vivo Y36 4G"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y35 কম্বো", models: ["Vivo Y35", "Vivo Y35 New"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo V21e 5G কম্বো", models: ["Vivo V21e 5G", "Vivo S10e", "Vivo S6", "Vivo S7e", "Vivo Y73s", "Vivo Y71t", "Vivo Y55 4G", "Vivo X50", "Vivo G1"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y28 4G কম্বো", models: ["Vivo Y28 4G", "Vivo Y38 5G", "Vivo Y19s", "Vivo Y29 4G"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y30 4G কম্বো", models: ["Vivo Y30 4G", "Vivo Y50"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo V5 কম্বো", models: ["Vivo V5", "Vivo Y67"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y78T কম্বো", models: ["Vivo Y78T", "Vivo Y78", "Vivo Z8", "Vivo Z8X", "Vivo Y100i", "iQOO Z7X", "Vivo Y36 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo V15 Pro কম্বো (OLED)", models: ["Vivo V15 Pro", "Vivo X27"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo V11 Pro কম্বো (OLED)", models: ["Vivo V11 Pro", "Vivo X23"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo V20 Pro কম্বো (OLED)", models: ["Vivo V20 Pro", "Vivo S7", "Vivo S7T"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo V23 5G কম্বো (OLED)", models: ["Vivo V23 5G", "Vivo S9", "Vivo S10", "Vivo S10 Pro", "Vivo S12 Pro"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo X60 কম্বো (OLED)", models: ["Vivo X60", "Vivo X70", "Vivo V2045"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo iQOO 007 কম্বো", models: ["Vivo iQOO 007", "iQOO Neo 5S", "iQOO Neo 5", "Vivo S15"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y100 কম্বো", models: ["Vivo Y100", "Vivo Y100A", "Vivo Y100 T2 5G", "iQOO Z7 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y200 5G কম্বো", models: ["Vivo Y200 5G", "Vivo Y200e 5G", "Vivo Y100", "Vivo T3 5G", "Vivo V29e", "iQOO Z6 5G", "Vivo T3"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y52s কম্বো", models: ["Vivo Y52s", "Vivo Y75 5G", "Vivo Y72", "iQOO Z3", "Vivo Y51", "Vivo Y53s"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo T4x 5G / Y58 কম্বো", models: ["Vivo T4x 5G", "iQOO Z10x 5G", "Vivo T3x 5G", "Vivo Y58 5G", "iQOO Z9x", "Vivo Y200i 5G", "Vivo Y39 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo V40e / V50e কম্বো", models: ["Vivo V40e", "Vivo V50e", "Vivo T3 Pro", "iQOO Z9s", "iQOO Z9s Pro", "iQOO Z10"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y19e / Y04 কম্বো", models: ["Vivo Y19e", "Vivo Y04", "Vivo Y19 5G", "Vivo Y29s 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo T1x কম্বো", models: ["Vivo T1x", "Vivo Y33s"] },
-
-            { itemType: "ডিসপ্লে", comboName: "Infinix X657 / Itel Vision 1 Plus কম্বো", models: ["Infinix X657", "Infinix X657C", "Infinix X657B", "Itel Vision 1 Plus", "Itel Vision 1 Pro", "Itel Vision 2S", "Itel P36", "Itel P37", "Itel S16", "Infinix Smart 5A", "Infinix Smart 5", "Infinix Hot 10 Lite"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix Smart HD কম্বো", models: ["Infinix Smart HD 2021", "X612", "X612bb"] },
-            { itemType: "ডিসপ্লে", comboName: "Tecno KE5 কম্বো", models: ["Tecno KE5", "Tecno KE5S", "Tecno KE5K", "Tecno Spark 6 Go", "Tecno Spark Go 2020", "Tecno Spark Go 2021"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix Smart 6 HD কম্বো", models: ["Infinix Smart 6 HD", "Infinix Smart HD 2022", "Infinix Hot 12i", "Infinix Hot 20i", "X6511c", "X6512", "X665"] },
-            { itemType: "ডিসপ্লে", comboName: "KG5 / Tecno POP 5 LTE কম্বো", models: ["Tecno POP 5 LTE", "BD4", "BD4J", "KG5H", "KG5M", "Tecno POP 5 PRO", "BD4A", "BD4H", "BD4I", "Tecno Spark Go 2022"] },
-            { itemType: "ডিসপ্লে", comboName: "Itel A60 / Infinix Smart 7 কম্বো", models: ["Itel A60", "Itel A60s", "Infinix Smart 7", "Tecno Spark 10", "Tecno Pop 7 Pro", "Tecno Pop 7", "Tecno Spark 10c", "Itel P40", "Tecno Spark Go 2023", "Tecno Spark 10 5G", "Infinix Smart 7 HD", "X6517", "X669", "BF6", "X6516", "X6515", "KI5q", "KI5n", "KI5k", "BF7", "BF7h", "BF7n", "BF7s", "P662L", "KI8", "X669C", "Itel A70", "Itel A50", "Itel S23", "Samsung A05s", "Itel P55 5G", "Infinix Hot 30i", "ZTE A34", "ZTE A54"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix Hot 9 Play কম্বো", models: ["Infinix Hot 9 Play", "Infinix Smart 4 Plus", "X680b", "X680c", "X680", "X680f"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix Hot 10 Play কম্বো", models: ["Infinix Hot 10 Play", "Infinix Hot 11 Play", "Tecno Pova Neo", "LE6", "Tecno Spark 7", "Itel P37 Pro", "Itel Vision 2 Plus", "P681L", "P681LM", "X688", "X688b", "X688c", "Le6h", "Kf7"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix Hot 10 কম্বো", models: ["Infinix Hot 10", "Tecno Pova 1", "Tecno Pova", "Tecno Camon 16", "Infinix Hot 10i", "Tecno Spark 6", "Infinix Note 8i", "X683", "X682b", "CE7", "CE7i", "X682c", "X682", "LD7", "LD7j", "X683c", "Ke7"] },
-            { itemType: "ডিসপ্লে", comboName: "KG6K / SPARK 8 কম্বো", models: ["Tecno Spark 8", "Itel A58 PRO", "Infinix Smart 6 Plus", "Itel S17", "Itel A58", "A661W", "S661W", "A661L", "Itel A58 Pro", "Itel A49", "X6511g"] },
-            { itemType: "ডিসপ্লে", comboName: "Itel Vision 3 কম্বো", models: ["Itel Vision 3", "S661L", "Tecno Spark 9", "Itel S18", "Tecno Spark 8c", "Tecno Spark 9t", "Itel Vision 5", "Itel P38", "KG5P", "KG5J", "KG5K", "KH6", "KG5KS", "KG5Q"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix Note 11 কম্বো", models: ["Infinix Note 11", "Infinix Note 12 Turbo", "Infinix Note 12 5G", "Infinix Note 12 Pro", "X663", "X663d", "X676b", "X670", "X671", "X6716"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix Smart 6 Plus কম্বো", models: ["Infinix Smart 6 Plus", "Infinix Hot 10s", "Infinix Hot 10t", "Tecno Spark 7p", "Itel P38 Pro", "Itel Vision 3 Plus", "Infinix Hot 11", "X6823", "X689", "X6823c", "X689b", "X689d", "X689c", "X689f", "kf7j"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix Hot 12 কম্বো", models: ["Infinix Hot 12", "Infinix Note 12i", "Infinix Hot 20", "Infinix Hot 20 Play", "Tecno Pova Neo 2", "Infinix Hot 12 Play", "Itel P40 Plus", "X6816c", "X6816d", "X6816", "X6817", "X6819", "X6825", "X6826", "Lg6", "Lg6n", "Tecno Pova 4", "Lg7n"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix X650 / HOT 8 কম্বো", models: ["Infinix X650", "Infinix X650B", "Infinix X650c", "Infinix X650D", "KC2j", "KC2", "KC8", "CC7", "Infinix HOT 8 Lite", "Tecno Camon 12", "CC7s", "Infinix HOT 8", "Infinix HOT 8 PRO", "Tecno SPARK 4"] },
-            { itemType: "ডিসপ্লে", comboName: "Tecno KF6 / SPARK 7T কম্বো", models: ["Tecno SPARK 7T", "Tecno SPARK 7", "Tecno KG6", "Infinix X659", "Infinix X658", "kf6h", "kf6j", "kg6", "Tecno Spark 8"] },
-            { itemType: "ডিসপ্লে", comboName: "X6525 / Infinix Smart 8 কম্বো", models: ["X6525", "X6526", "X6528", "Infinix Smart 8", "Tecno Spark GO 2024", "Infinix Smart 8 HD", "Tecno Spark 20", "Tecno Spark 20c", "Infinix Hot 40i", "Tecno Pop 8", "Itel P55", "Itel P55+", "Itel P55t", "A666L", "Itel P55 Plus", "Itel S23 Plus", "Itel S23+", "Itel S18 Pro", "Itel S24", "Itel RS4", "BG7", "KJ5", "BG6", "BG6H", "BG6M"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix Hot 9 কম্বো", models: ["Infinix Hot 9", "Infinix Hot 9 Pro", "Infinix Note 7 Lite", "Tecno Camon 15 Air", "Tecno Camon 15", "Tecno Spark 5 Pro", "Tecno Spark 5", "X655c", "X655", "X655D", "X655F", "X656", "DC6", "DC7", "KD7", "KD7S", "KD7H"] },
-            { itemType: "ডিসপ্লে", comboName: "Itel S16 Pro কম্বো", models: ["Itel S16 Pro", "Itel Vision 2", "L6503"] },
-            { itemType: "ডিসপ্লে", comboName: "Tecno Spark 5 Air কম্বো", models: ["Tecno Spark 5 Air", "KD6", "KD6a", "Tecno Spark 6 Air", "KE6", "KE6j", "Tecno Pouvoir 4", "LC7", "KE3", "Tecno Pouvoir 4 Pro", "LC8", "Tecno Spark 2 Air", "Tecno Spark Power 2"] },
-            { itemType: "ডিসপ্লে", comboName: "CK6 / Camon 20 কম্বো", models: ["Tecno Camon 20", "CK6", "CK7", "CK8n", "CK9", "Infinix X6739", "Infinix X678B", "Infinix X6710", "Tecno GT 10 Pro", "Tecno Camon 20 Pro", "Tecno Camon 20 Pro 5G", "CK7n"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix S5 কম্বো", models: ["Infinix S5", "Infinix S5 Lite", "Tecno Camon 12 Air", "KC3", "CC3", "X652"] },
-            { itemType: "ডিসপ্লে", comboName: "X6827 / Hot 20 Pro কম্বো", models: ["Infinix Hot 20 Pro", "X6827", "Tecno Spark 8 Pro", "KG8", "X6812b", "Tecno Camon 17P", "CG7", "Tecno Pova", "LE6j", "Neo 5G", "Infinix Zero 5G", "X6815b", "X6812", "Infinix Hot 11s", "Tecno Camon 18", "CH6", "Tecno Camon 19 Neo", "CH6i", "Infinix Zero 5G 2023", "X6815d", "Tecno Camon 18P", "CH7n"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix X693 / Note 10 কম্বো", models: ["Infinix X693", "Infinix NOTE 10", "Tecno POVA 2", "Tecno POVA 5G", "Tecno POVA 3", "LE7", "LE8", "LF7", "Infinix X698", "Infinix X697", "Infinix NOTE 11i", "Infinix NOTE 11S", "Infinix NOTE 11 PRO"] },
-            { itemType: "ডিসপ্লে", comboName: "X6831 / Hot 40 কম্বো", models: ["X6831", "X6833B", "X3838", "X6711", "X6838", "X6837", "X6832", "X6836", "Li6", "LH8n", "Tecno Pova 5 Pro 5G", "Lava Storm 5G", "LXX508", "Lava Blaze Pro 5G", "LXX506", "X8636", "Infinix Hot 40", "Kj6", "Ki7", "Kj8", "Tecno Spark 20 Pro 5G", "L7n", "Tecno Pova 5", "Tecno Spark 10 Pro", "Infinix Hot 30 5G", "Infinix Note 30 5G", "Infinix Hot 40 Pro", "Pova 5 Pro 5G", "LH7n", "Infinix Note 40x 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Itel A06 কম্বো", models: ["Itel A06", "Itel A50c", "Itel A669W", "Itel A669L"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix Hot 12 / Pop 6 Pro কম্বো", models: ["X668", "X668c", "Infinix Hot 12", "Infinix Hot 12 Pro", "Tecno Pop 6 Pro", "BE4", "BE8", "X668C", "BE8i", "KH6"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix Smart 4 কম্বো", models: ["Infinix Smart 4", "Tecno Pop 3 Plus", "BB4k", "BB4", "X653c", "X653"] },
-            { itemType: "ডিসপ্লে", comboName: "Tecno CC6 কম্বো", models: ["Tecno CC6", "Infinix X655", "Tecno KD7", "Infinix X652b", "Tecno KC3", "Tecno KD7h", "Tecno CD7", "X655c", "X656", "C653c", "X6524", "Tecno CD6"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix Hot 50 5G / Smart 9 / Spark 30 কম্বো", models: ["Infinix Hot 50 5G", "X6720", "Infinix Hot 50i", "X6531", "Infinix Smart 9", "X6532", "Tecno Spark Go 1", "KL4", "Tecno Spark 30 5G", "KL8", "Itel P65", "Itel P671L", "Tecno Spark 30c", "KL5n", "Itel A80", "Itel A671LC", "Tecno Pova 6 Neo 5G", "KLt", "Tecno Pop 9 5G", "KL8h", "Tecno Spark 30c 5G", "X6531B", "X6720b", "X6532c", "Tecno Smart 9 HD", "KL4h", "Tecno Pop 9 4G", "Tecno Spark Go 1s"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix S4 কম্বো", models: ["Infinix S4", "X626", "X627", "Infinix Smart 3 Plus"] },
-            { itemType: "ডিসপ্লে", comboName: "X675 / Hot 11 2022 কম্বো", models: ["X675", "Infinix Hot 11 2022"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix X662 / SPARK 9 PRO কম্বো", models: ["Infinix X662", "KH7H", "Tecno SPARK 9 PRO", "KH7", "KG7", "KG7H", "KG6P", "Infinix HOT 11", "Tecno SPARK 8T", "Tecno SPARK 8P"] },
-            { itemType: "ডিসপ্লে", comboName: "Tecno KC1 কম্বো", models: ["Tecno KC1", "Tecno KC6", "Tecno Spark Go", "Tecno Spark 4 Air"] },
-            { itemType: "ডিসপ্লে", comboName: "TECNO IN1 কম্বো", models: ["TECNO IN1", "Infinix X5515"] },
-            { itemType: "ডিসপ্লে", comboName: "Tecno KB2 কম্বো", models: ["Tecno KB2", "X5516", "iACE2X"] },
-            { itemType: "ডিসপ্লে", comboName: "CG6 / Camon 17 কম্বো", models: ["Tecno Camon 17", "CG6J", "KF8", "Tecno SPARK 7 PRO"] },
-            { itemType: "ডিসপ্লে", comboName: "X687 কম্বো", models: ["X687", "CE9", "Infinix ZERO 8i"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix X695 কম্বো", models: ["Infinix X695", "Infinix NOTE 10 Pro"] },
-            { itemType: "ডিসপ্লে", comboName: "Tecno Camon 19 Pro 5G কম্বো", models: ["Tecno Camon 19 Pro 5G", "CI7", "CI7n", "TECNO CAMON 19 Pro", "CI8", "CI8n", "Camon 19", "CI6", "CI6n"] },
-            { itemType: "ডিসপ্লে", comboName: "TECNO CAMON 30 5G / Note 40 কম্বো", models: ["TECNO CAMON 30 5G", "CL7", "CL7K", "Infinix Note 40 5G", "Infinix X6852", "TECNO Pova 6", "LI7", "TECNO POVA 6 PRO 5G", "LI9", "TECNO CAMON 30", "CL6", "CL6K"] },
-            { itemType: "ডিসপ্লে", comboName: "CH9 / CAMON 18 Premier কম্বো", models: ["CAMON 18 Premier", "CH9"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix X6811 কম্বো", models: ["Infinix X6811", "Infinix Zero X", "Infinix Zero X Pro", "X6811B"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix X622 কম্বো", models: ["Infinix X622", "Infinix X623", "Infinix Hot S3X", "Infinix HOT 6x"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix X625C কম্বো", models: ["Infinix X625C", "Infinix Hot 7", "Infinix X625D", "Infinix Hot 7 Pro"] },
-            { itemType: "ডিসপ্লে", comboName: "KB3 / Spark 3 Pro কম্বো", models: ["Tecno Spark 3 Pro", "KB8", "iSky 3"] },
-            { itemType: "ডিসপ্লে", comboName: "ID3K / Camon i2 কম্বো", models: ["Camon i2", "ID5A", "ID5B", "CF7", "CF8", "Camon i2x", "Camon i Air 2 Plus"] },
-            { itemType: "ডিসপ্লে", comboName: "CG8 / Camon 17 Pro কম্বো", models: ["Tecno CAMON 17 PRO", "Infinix X6810", "Infinix ZERO X NEO"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix X690 কম্বো", models: ["Infinix X690", "Infinix X690B", "Infinix NOTE 7"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix X666 কম্বো", models: ["Infinix X666", "Infinix X666B", "Infinix Hot 20 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix Hot 60i / Spark 40 কম্বো", models: ["Infinix Hot 60i", "X6728", "Tecno Spark Go 2", "KM4", "Tecno Spark 40", "Infinix Hot 60 Pro"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix Smart 10 সিরিজ কম্বো", models: ["Infinix Smart 10", "Infinix Smart 10 NFC", "Infinix Smart 10 Pro", "Infinix Smart 10 Plus", "Infinix Smart 10T", "Infinix Hot 60 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix Note 40 Pro 4G কম্বো", models: ["Infinix Note 40 Pro 4G", "X6850", "Infinix Note 40 Pro 5G", "X6851", "Infinix Note 40 Pro Plus 5G", "X6851B", "Infinix Note 40s", "X6850B", "Infinix Spark 20 Pro Plus", "Kj7", "Infinix Zero 40 4G", "X6860", "X6880", "Infinix Hot 50 Pro Plus", "Infinix Note 50 Pro"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix X6511E কম্বো", models: ["Infinix X6511E", "Infinix X6511D", "Infinix X6511"] },
-
-            { itemType: "ডিসপ্লে", comboName: "Samsung F22 কম্বো", models: ["Samsung F22", "Samsung A22 4G", "Samsung M22"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A12 কম্বো", models: ["Samsung A12", "Samsung M12", "Samsung F12", "Samsung A02", "Samsung M02", "Samsung A32 5G", "Samsung M23 5G", "Samsung A125", "Samsung M127", "Samsung A022", "Samsung M022", "Samsung A326", "Samsung M326"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung M11 কম্বো", models: ["Samsung M11", "Samsung A11"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A04s কম্বো", models: ["Samsung A04s", "Samsung A23", "Samsung A13 5G", "Samsung A136", "Samsung A047", "Samsung A047F"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A04e কম্বো", models: ["Samsung A04e", "Samsung A02s", "Samsung A03s", "Samsung M02s", "Samsung A03", "Samsung A04", "Samsung F04", "Samsung F02s"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung J6 Plus কম্বো", models: ["Samsung J6 Plus", "Samsung J4 Plus"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A10 কম্বো", models: ["Samsung A10", "Samsung M10", "Samsung A10s"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A30 কম্বো (OLED)", models: ["Samsung A30", "Samsung A50", "Samsung A30s", "Samsung A50s", "Samsung A70", "Samsung A70s", "Samsung A707", "Samsung A705"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A15 কম্বো", models: ["Samsung A15", "Samsung A15 5G", "Samsung F15", "Samsung M15", "Samsung A15 4G", "Samsung F15 5G", "Samsung M15 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung M21 কম্বো (OLED)", models: ["Samsung M21", "Samsung M21s", "Samsung M30", "Samsung M30s", "Samsung M31", "Samsung F41", "Samsung M31s", "Samsung M305", "Samsung M315", "Samsung M307", "Samsung F415"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung F62 কম্বো (OLED)", models: ["Samsung F62", "Samsung M62", "Samsung A71 4G", "Samsung A71 5G", "Samsung M51"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A20 কম্বো", models: ["Samsung A20", "Samsung A20s"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A60 কম্বো", models: ["Samsung A60", "Samsung M40"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A01 Core কম্বো", models: ["Samsung A01 Core", "Samsung M01 Core", "Samsung A013", "Samsung M013"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A24 কম্বো (OLED)", models: ["Samsung A24", "Samsung A25", "Samsung F34", "Samsung M34", "Samsung A25 5G", "Samsung M34 5G", "Samsung F36 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A32 4G কম্বো", models: ["Samsung A32 4G", "Samsung M32 4G"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung M01 কম্বো", models: ["Samsung M01", "Samsung A01", "Samsung M015", "Samsung A015"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A05s কম্বো", models: ["Samsung A05s", "Samsung M14 4G", "Samsung A057"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A13 কম্বো", models: ["Samsung A13", "Samsung A13 4G", "Samsung A13 Lite", "Samsung F13", "Samsung M13", "Samsung A135", "Samsung A137"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A14 4G কম্বো", models: ["Samsung A14 4G", "Samsung A14 5G", "Samsung A146", "Samsung A146B", "Samsung A145F"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung M14 5G কম্বো", models: ["Samsung M14 5G", "Samsung F14 5G", "Samsung M146B", "Samsung E146B"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A16 5G / A26 কম্বো", models: ["Samsung A16 5G", "Samsung A16 4G", "Samsung A26 5G", "Samsung A166P", "Samsung F16 5G", "Samsung M16 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A22 5G কম্বো", models: ["Samsung A22 5G", "Samsung F42 5G", "Samsung A22s 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A23 4G কম্বো", models: ["Samsung A23 4G", "Samsung A23 5G", "Samsung F23 5G", "Samsung M23 5G", "Samsung M33 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A51 কম্বো (OLED)", models: ["Samsung A51", "Samsung A51 5G", "Samsung M31s"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A52 5G কম্বো (OLED)", models: ["Samsung A52 5G", "Samsung A52 4G", "Samsung A52s 4G"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A53 5G কম্বো (OLED)", models: ["Samsung A53 5G", "Samsung A53 4G"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A55 5G / A36 কম্বো (OLED)", models: ["Samsung A55 5G", "Samsung A35 5G", "Samsung M35 5G", "Samsung A36 5G", "Samsung A56 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung M52 5G কম্বো (OLED)", models: ["Samsung M52 5G", "Samsung M53 5G", "Samsung M54 5G", "Samsung F54 5G", "Samsung M52", "Samsung M54", "Samsung M53"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung M55 5G কম্বো (OLED)", models: ["Samsung M55 5G", "Samsung F55 5G", "Samsung C55 5G", "Samsung M55s 5G", "Samsung M56 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung S20 FE কম্বো (OLED)", models: ["Samsung S20 FE", "Samsung S20 FE 4G", "Samsung S20 FE 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung A06 5G কম্বো", models: ["Samsung A06 5G", "Samsung A06 4G", "Samsung F06 5G", "Samsung M06 5G", "Samsung A066B", "Samsung E066B", "Samsung M066B"] },
-
-            { 
-                itemType: "ডিসপ্লে", 
-                comboName: "Redmi Note 10 Pro OLED ইউনিভার্সাল কম্বো", 
-                models: [
-                    "Redmi Note 10 Pro", "Redmi Note 10 Pro Max", "Redmi Note 11 Pro 4G", 
-                    "Redmi Note 11 Pro 5G", "POCO X4 Pro 5G", "Redmi Note 11 Pro+"
-                ] 
-            },
-            { itemType: "ডিসপ্লে", comboName: "Redmi A1 New কম্বো", models: ["Redmi A1", "Poco C50", "Redmi A1 Plus", "Redmi A2", "Redmi A2 New", "Redmi A2 Plus"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi 10 Prime কম্বো", models: ["Redmi 10 Prime", "Redmi 10 4G", "Redmi Note 11 4G", "Mi 10 4G Global"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi 9 কম্বো", models: ["Redmi 9", "Redmi 9 Prime", "Poco M2"] },
-            { 
-                itemType: "ডিসপ্লে", 
-                comboName: "Redmi Note 11 4G কম্বো", 
-                models: [
-                    "Redmi Note 11 4G", "Poco M4 Pro 4G", "Redmi Note 11", "Redmi Note 11S", "Redmi Note 12S", 
-                    "Redmi Note 11 5G", "Redmi Note 11T 5G", "Redmi Note 11S 5G", "Poco M4 Pro 5G"
-                ] 
-            },
-            { 
-                itemType: "ডিসপ্লে", 
-                comboName: "Poco C55 কম্বো", 
-                models: [
-                    "Poco C55", "Redmi 12C", "Poco C40", "Redmi 10", "Redmi 10C", "Redmi 10 Power", "Redmi 11A"
-                ] 
-            },
-            { itemType: "ডিসপ্লে", comboName: "Redmi 5A কম্বো", models: ["Redmi 5A", "Redmi Go"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi 6A কম্বো", models: ["Redmi 6A", "Redmi 6"] },
-            { 
-                itemType: "ডিসপ্লে", 
-                comboName: "Redmi 9A কম্বো", 
-                models: [
-                    "Redmi 9A", "Redmi 9AT", "Redmi 9A Sport", "Redmi 9i Sport", "Mi 10A", "Redmi 9C", 
-                    "Poco C3", "Poco C31", "Redmi 9i", "Redmi 10A"
-                ] 
-            },
-            { 
-                itemType: "ডিসপ্লে", 
-                comboName: "Redmi 12 5G কম্বো", 
-                models: [
-                    "Redmi 12 5G", "Redmi 12 4G", "Redmi 13 4G", "Redmi 13 5G", "Redmi 13X 4G", "Poco M6 Pro 5G", 
-                    "Poco M6 Plus 5G", "Poco M6 4G", "Redmi Note 12R", "Redmi Note 13R", "Redmi 12 New"
-                ] 
-            },
-            { itemType: "ডিসপ্লে", comboName: "Redmi 9 Power কম্বো", models: ["Redmi 9 Power", "Poco M3", "Redmi Note 9 4G", "Redmi 9T"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi Note 9 Pro কম্বো", models: ["Redmi Note 9 Pro", "Redmi Note 9 Pro Max", "Poco M2 Pro", "Redmi Note 10 Lite"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi 7 কম্বো", models: ["Redmi 7", "Redmi Y3"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi Note 10T 5G কম্বো", models: ["Redmi Note 10T 5G", "Redmi Note 10 5G", "Redmi Note 11 SE", "Poco M3 Pro 5G"] },
-            { 
-                itemType: "ডিসপ্লে", 
-                comboName: "Redmi Note 11E কম্বো", 
-                models: [
-                    "Redmi Note 11E", "Poco M4 5G", "Redmi 11R", "Mi 10 5G", "Redmi 11 Prime", "Poco M5", 
-                    "Redmi Prime 5G", "Redmi 10 5G", "Redmi Note 11R", "Redmi Note 11 Prime 4G"
-                ] 
-            },
-            { itemType: "ডিসপ্লে", comboName: "Redmi Note 13 4G / Note 14 কম্বো", models: ["Redmi Note 13 4G", "Redmi Note 14 5G", "Redmi Note 14 4G", "Poco M7 Pro 5G", "Redmi 15 4G"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi Note 7 কম্বো", models: ["Redmi Note 7", "Redmi Note 7 Pro", "Redmi Note 7S"] },
-            { itemType: "ডিসপ্লে", comboName: "Poco X3 কম্বো", models: ["Poco X3", "Mi 10i", "Redmi Note 9 Pro 5G", "Poco X3 Pro"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi 13C 4G কম্বো", models: ["Redmi 13C 4G", "Redmi 13C 5G", "Redmi 13C", "Poco M6 5G", "Poco C65"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi A3 New / A5 কম্বো", models: ["Redmi A3", "Redmi A3 New", "Poco C61", "Redmi A3X", "Redmi A5 4G", "Poco C71"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi Note 12 4G কম্বো", models: ["Redmi Note 12 4G", "Redmi Note 12 5G", "Poco X5 5G", "Redmi Note 12"] },
-            { 
-                itemType: "ডিসপ্লে", 
-                comboName: "Redmi Note 10 Pro কম্বো", 
-                models: [
-                    "Redmi Note 10 Pro", "Redmi Note 10 Pro Max", "Redmi Note 11 Pro 4G", "Redmi Note 11 Pro 5G", 
-                    "Poco X4 Pro 5G", "Mi 11i 5G", "Redmi Note 11 Pro Plus"
-                ] 
-            },
-            { itemType: "ডিসপ্লে", comboName: "Redmi Note 12 Pro কম্বো", models: ["Redmi Note 12 Pro", "Redmi Note 12 Pro Plus", "Poco X5 Pro"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi Note 13 কম্বো", models: ["Redmi Note 13", "Redmi Note 14"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi S2 কম্বো", models: ["Redmi S2", "Redmi Y2"] },
-            { itemType: "ডিসপ্লে", comboName: "iQOO 5 5G কম্বো", models: ["iQOO 5 5G", "iQOO Z5 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi 14C / Poco C75 কম্বো", models: ["Redmi 14C", "Redmi 14R", "Redmi A4", "Redmi A3 Pro", "Poco C75", "Redmi 14 New", "Redmi 15C"] },
-            { 
-                itemType: "ডিসপ্লে", 
-                comboName: "Redmi 11X Pro কম্বো", 
-                models: [
-                    "Redmi 11X Pro", "Redmi 11i", "Poco F3", "Poco F4", "Poco F3 Pro", "Redmi K40", 
-                    "Redmi K40 Pro", "Redmi K40 Pro Plus", "Redmi K40s", "Mi 11x"
-                ] 
-            },
-            { itemType: "ডিসপ্লে", comboName: "Redmi K20 কম্বো", models: ["Redmi K20", "Redmi K20 Pro", "Mi 9T", "Mi 9T Pro"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi K30s কম্বো", models: ["Redmi K30s", "Mi 10T", "Mi 10T Pro"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi K60 কম্বো", models: ["Redmi K60", "Redmi K60 Pro", "Poco F5 Pro"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi Note 10 4G কম্বো", models: ["Redmi Note 10 4G", "Redmi Note 10S 4G", "Redmi Note 11 SE 4G", "Poco M5s"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi Note 13 Pro 5G / Poco X6 কম্বো", models: ["Redmi Note 13 Pro 5G", "Redmi K70E", "Poco X6 5G", "Poco X6 Pro 5G", "Poco X7 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi 8 কম্বো", models: ["Redmi 8", "Redmi 8A", "Redmi 8A Dual"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi 6 Pro কম্বো", models: ["Redmi 6 Pro", "Redmi A2 Lite"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi A2 কম্বো", models: ["Redmi A2", "Redmi 6X"] },
-            { itemType: "ডিসপ্লে", comboName: "Poco F5 কম্বো", models: ["Poco F5", "Redmi Note 12 Turbo", "Redmi Note 13 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi K50 কম্বো", models: ["Redmi K50", "Redmi K50 Pro", "Redmi K60E"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi 11T কম্বো", models: ["Redmi 11T", "Redmi 11T Pro"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi 11 Lite 5G কম্বো", models: ["Redmi 11 Lite 5G", "Redmi 11 Lite", "Redmi 11 Lite 4G", "Redmi 11 Lite NE"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi 13T কম্বো", models: ["Redmi 13T", "Redmi 13T Pro", "Redmi K60 Ultra"] },
-            { itemType: "ডিসপ্লে", comboName: "Poco X2 কম্বো", models: ["Poco X2", "Poco X2 Pro", "Redmi K30", "Redmi K30i", "Poco F2"] },
-
-            { itemType: "ডিসপ্লে", comboName: "Google Pixel 3XL কম্বো (OLED)", models: ["Google Pixel 3 XL", "Pixel 3 XL"] },
-            { itemType: "ডিসপ্লে", comboName: "Motorola G8 Power কম্বো", models: ["Motorola Moto G Power", "XT2041", "Moto G Fast"] },
-            { itemType: "ডিসপ্লে", comboName: "Nokia 5.3 কম্বো", models: ["Nokia 5.3", "Nokia 3.4", "Nokia 6.2", "Nokia 7.2"] },
-            { itemType: "ডিসপ্লে", comboName: "OnePlus 7T কম্বো (OLED)", models: ["OnePlus 7T", "OnePlus 7 Pro", "OnePlus 7"] },
-            { itemType: "ডিসপ্লে", comboName: "iPhone 7 কম্বো", models: ["iPhone 7", "iPhone 8", "iPhone SE 2020", "iPhone 6S", "iPhone SE 2022"] },
-            { itemType: "ডিসপ্লে", comboName: "Mi A3 কম্বো (OLED)", models: ["Mi A3", "Xiaomi CC9e"] },
-            { itemType: "ডিসপ্লে", comboName: "Mi Note 10 Lite কম্বো (Curve OLED)", models: ["Mi Note 10 Lite", "Mi CC9 Pro"] },
-            { itemType: "ডিসপ্লে", comboName: "Mi 11 কম্বো (Curve OLED)", models: ["Mi 11", "Xiaomi 12X"] },
-            { itemType: "ডিসপ্লে", comboName: "Mi 10T Lite কম্বো", models: ["Mi 10T Lite", "Redmi Note 9 Pro 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Poco F1 কম্বো", models: ["Poco F1", "Xiaomi Pocophone F1"] },
-            { itemType: "ডিসপ্লে", comboName: "Oppo A1k কম্বো", models: ["Oppo A1k", "Realme C2"] },
-            { itemType: "ডিসপ্লে", comboName: "Nokia C20 Plus কম্বো", models: ["Nokia C20 Plus", "Nokia C10", "Nokia C01 Plus"] },
-            { itemType: "ডিসপ্লে", comboName: "Tecno Spark 6 Air কম্বো", models: ["Tecno Spark 6 Air", "Tecno Pouvoir 4", "Tecno Spark 5 Air"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix Zero 8 কম্বো", models: ["Infinix Zero 8", "Infinix Zero 8i"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung S10e কম্বো (OLED)", models: ["Samsung Galaxy S10e", "Samsung G970"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung Note 10 Plus কম্বো (OLED)", models: ["Samsung Galaxy Note 10+", "Samsung N975"] },
-            { itemType: "ডিসপ্লে", comboName: "Walton Primo H10 কম্বো", models: ["Walton Primo H10", "Primo H9 Pro"] },
-            { itemType: "ডিসপ্লে", comboName: "Walton Primo E12 কম্বো", models: ["Walton Primo E12", "Primo E10"] },
-            { itemType: "ডিসপ্লে", comboName: "Motorola Moto G8 Plus কম্বো", models: ["Motorola Moto G8 Plus", "Moto G8 Play"] },
-            { itemType: "ডিসপ্লে", comboName: "Nokia G21 কম্বো", models: ["Nokia G21", "Nokia G11"] },
-
-            { itemType: "ডিসপ্লে", comboName: "Symphony Z45 / Z47 / Z50 কম্বো", models: ["Symphony Z45", "Symphony Z47", "Symphony Z50", "Symphony Z60"] },
-            { itemType: "ডিসপ্লে", comboName: "Symphony Z32 / Z33 / Z35 কম্বো", models: ["Symphony Z32", "Symphony Z33", "Symphony Z35"] },
-            { itemType: "ডিসপ্লে", comboName: "Symphony i72 / i75 / i80 কম্বো", models: ["Symphony i72", "Symphony i75", "Symphony i80"] },
-            { itemType: "ডিসপ্লে", comboName: "Walton NexG N7 / N8 / N9 কম্বো", models: ["Walton NexG N7", "Walton NexG N8", "Walton NexG N9"] },
-            { itemType: "ডিসপ্লে", comboName: "iPhone X / XS / 11 Pro OLED কম্বো", models: ["iPhone X", "iPhone XS", "iPhone 11 Pro"] },
-            { itemType: "ডিসপ্লে", comboName: "iPhone XR / 11 LCD কম্বো", models: ["iPhone XR", "iPhone 11"] },
-            { itemType: "ডিসপ্লে", comboName: "iPhone 12 / 12 Pro OLED কম্বো", models: ["iPhone 12", "iPhone 12 Pro"] },
-            { itemType: "ডিসপ্লে", comboName: "iPhone 13 / 14 OLED কম্বো", models: ["iPhone 13", "iPhone 14"] },
-            { itemType: "ডিসপ্লে", comboName: "Google Pixel 6a / 7a OLED কম্বো", models: ["Google Pixel 6a", "Google Pixel 7a"] },
-            { itemType: "ডিসপ্লে", comboName: "Honor X7a / X7b / X8a কম্বো", models: ["Honor X7a", "Honor X7b", "Honor X8a"] },
-
-            /* --- অতিরিক্ত নতুন ইউনিভার্সাল ডিসপ্লে কম্বো --- */
-            { itemType: "ডিসপ্লে", comboName: "Samsung Galaxy A21s কম্বো", models: ["Samsung A21s", "Samsung Galaxy A21s", "SM-A217F", "SM-A217M"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung Galaxy A31 কম্বো (OLED)", models: ["Samsung A31", "Samsung Galaxy A31", "SM-A315F"] },
-            { itemType: "ডিসপ্লে", comboName: "Samsung Galaxy A05 কম্বো", models: ["Samsung A05", "Samsung Galaxy A05", "SM-A055F"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi Note 8 / Note 8T কম্বো", models: ["Redmi Note 8", "Redmi Note 8T", "Redmi Note 8 2021"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi Note 8 Pro কম্বো", models: ["Redmi Note 8 Pro", "Redmi Note 8 Pro Global"] },
-            { itemType: "ডিসপ্লে", comboName: "Redmi Note 13 Pro 4G / Note 14 Pro 4G OLED কম্বো", models: ["Redmi Note 13 Pro 4G", "Redmi Note 14 Pro 4G", "Poco M6 Pro 4G"] },
-            { itemType: "ডিসপ্লে", comboName: "Realme 7 5G / V5 5G কম্বো", models: ["Realme 7 5G", "Realme V5 5G", "Realme Narzo 30 Pro 5G"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo Y12s / Y20s [G] কম্বো", models: ["Vivo Y12s", "Vivo Y20s [G]", "Vivo Y20s", "Vivo Y12G"] },
-            { itemType: "ডিসপ্লে", comboName: "Vivo V25 5G / V25e 5G OLED কম্বো", models: ["Vivo V25 5G", "Vivo V25e 5G", "Vivo S15", "Vivo iQOO Neo 6"] },
-            { itemType: "ডিসপ্লে", comboName: "Tecno Spark 20 Pro / Spark 20 Pro+ কম্বো", models: ["Tecno Spark 20 Pro", "Tecno Spark 20 Pro+", "KJ7", "KJ6"] },
-            { itemType: "ডিসপ্লে", comboName: "Infinix Hot 30 / Hot 30 5G কম্বো", models: ["Infinix Hot 30", "Infinix Hot 30 5G", "X6831", "X6832"] },
-            { itemType: "ডিসপ্লে", comboName: "Itel P55 5G / A70 / P65 কম্বো", models: ["Itel P55 5G", "Itel A70", "Itel P65", "A665L"] }
-        ],
-
-        batteryCombos: [
-            { itemType: "ব্যাটারি", batteryCode: "EB-BG360BBE", models: ["Samsung J2 (2015) J200", "Samsung J5 (2015) J500"] },
-            { itemType: "ব্যাটারি", batteryCode: "EB-BG530CBE", models: ["Samsung J2 Prime G532", "Samsung Grand Prime G530"] },
-            { itemType: "ব্যাটারি", batteryCode: "EB-BJ200CBE", models: ["Samsung J2 (2016) J210", "Samsung J2 Pro (2018) J250"] },
-            
-            { itemType: "ব্যাটারি", batteryCode: "BP-5000L", models: ["Walton Primo RX8", "Primo S7 Pro", "Primo RX9"] },
-            { itemType: "ব্যাটারি", batteryCode: "BL242", models: ["Walton Primo H8", "Primo H9"] },
-            { itemType: "ব্যাটারি", batteryCode: "JC40", models: ["Motorola Moto G Power", "Moto G Fast", "XT2041"] },
-            { itemType: "ব্যাটারি", batteryCode: "JZ30", models: ["Motorola Moto G7 Power", "Moto E5 Plus"] },
-            
-            { itemType: "ব্যাটারি", batteryCode: "BG7", models: ["Vivo Y11", "Vivo Y12", "Vivo Y15 2019", "Vivo Y17", "Vivo U10", "Vivo Z1 Pro"] },
-            { itemType: "ব্যাটারি", batteryCode: "BO8", models: ["Vivo Y50", "Vivo Y30", "Vivo Y31", "Vivo Y51", "Vivo Y52s", "Vivo Y73s", "Vivo Y20i", "Vivo Y31s", "Vivo Y76"] },
-            { itemType: "ব্যাটারি", batteryCode: "BE5", models: ["Vivo Y81", "Vivo Y83", "Vivo Y83 Pro", "Vivo Y81i", "Vivo V11i", "Vivo V15 Pro", "Vivo Y97"] },
-            { itemType: "ব্যাটারি", batteryCode: "BG1", models: ["Vivo V15", "Vivo V15 Pro"] },
-            { itemType: "ব্যাটারি", batteryCode: "BF3", models: ["Vivo Y90", "Vivo Y90i", "Vivo Y93s", "Vivo Y91i", "Vivo Y93", "Vivo Y95", "Vivo Y91", "Vivo Y91c"] },
-            { itemType: "ব্যাটারি", batteryCode: "BB2", models: ["Vivo V5s", "Vivo Y66", "Vivo Y66i", "Vivo Y67", "Vivo Y67L", "Vivo V5 Lite", "Vivo Y69"] },
-            { itemType: "ব্যাটারি", batteryCode: "B05", models: ["Vivo Y20", "Vivo Y12s", "Vivo Y20a", "Vivo Y20g", "Vivo Y20i"] },
-            { itemType: "ব্যাটারি", batteryCode: "BF0", models: ["Vivo V11", "Vivo V11 Pro"] },
-            { itemType: "ব্যাটারি", batteryCode: "BB1", models: ["Vivo Y55", "Vivo Y55a", "Vivo Y55L", "Vivo V3", "Vivo Y55s"] },
-            { itemType: "ব্যাটারি", batteryCode: "BW1", models: ["Vivo T2x 5G", "Vivo Y56 5G", "Vivo Y02"] },
-            { itemType: "ব্যাটারি", batteryCode: "BS7", models: ["Vivo Y16", "Vivo Y01", "Vivo Y15a", "Vivo Y15s", "Vivo Y02t"] },
-            { itemType: "ব্যাটারি", batteryCode: "BN8", models: ["Vivo V20", "Vivo V20 Pro", "Vivo S7"] },
-            { itemType: "ব্যাটারি", batteryCode: "BT6", models: ["Vivo T1 5G", "iQOO Z6 5G"] },
-            { itemType: "ব্যাটারি", batteryCode: "BK6", models: ["Vivo V17", "Vivo V19"] },
-            { itemType: "ব্যাটারি", batteryCode: "BH0", models: ["Vivo V17 Neo", "Vivo S1", "Vivo Y7s"] },
-            { itemType: "ব্যাটারি", batteryCode: "BK3", models: ["Vivo S1 Pro", "Vivo Y9s", "Vivo S1"] },
-            { itemType: "ব্যাটারি", batteryCode: "BG2", models: ["Vivo V15 1819", "Vivo Y12"] },
-            { itemType: "ব্যাটারি", batteryCode: "BG5", models: ["Vivo X27", "Vivo X27a"] },
-            { itemType: "ব্যাটারি", batteryCode: "BB3", models: ["Vivo X9L", "Vivo X9", "Vivo X9 Plus", "Vivo V5 Plus"] },
-            { itemType: "ব্যাটারি", batteryCode: "BD1", models: ["Vivo X20", "Vivo X20a"] },
-            { itemType: "ব্যাটারি", batteryCode: "BD5", models: ["Vivo V7", "Vivo Y75", "Vivo Y75a"] },
-            { itemType: "ব্যাটারি", batteryCode: "BD9", models: ["Vivo V9", "Vivo V9 Youth", "Vivo Y85", "Vivo Z1"] },
-            { itemType: "ব্যাটারি", batteryCode: "BC9", models: ["Vivo V7 Plus", "Vivo Y79", "Vivo Y79a"] },
-            { itemType: "ব্যাটারি", batteryCode: "BB9", models: ["Vivo V5", "Vivo Y66", "Vivo Y69"] },
-            { itemType: "ব্যাটারি", batteryCode: "BA7", models: ["Vivo V3", "Vivo Y55"] },
-            { itemType: "ব্যাটারি", batteryCode: "EB-BA505ABU", models: ["Samsung A50", "Samsung A30", "Samsung A50s", "Samsung A30s", "Samsung M30"] },
-            { itemType: "ব্যাটারি", batteryCode: "EB-BM215ABY", models: ["Samsung M21", "Samsung M31", "Samsung M30s", "Samsung F41"] },
-            { itemType: "ব্যাটারি", batteryCode: "BLP727", models: ["Realme 5", "Realme C3", "Oppo A5 2020", "Oppo A9 2020", "Realme 5i", "Realme 5s"] },
-            
-            { itemType: "ব্যাটারি", batteryCode: "BN56", models: ["Redmi Note 9", "Redmi Note 9S", "Redmi Note 9 Pro", "Redmi Note 9 Pro Max", "Poco M2 Pro"] },
-            { itemType: "ব্যাটারি", batteryCode: "BN51", models: ["Poco M3", "Redmi 9 Power", "Redmi Note 9 4G", "Redmi 9T"] },
-            { itemType: "ব্যাটারি", batteryCode: "BN46", models: ["Redmi Note 8", "Redmi 7"] },
-            { itemType: "ব্যাটারি", batteryCode: "BN44", models: ["Redmi 5 Plus", "Redmi Note 5"] },
-            { itemType: "ব্যাটারি", batteryCode: "BN57", models: ["Redmi 9", "Redmi 9 Prime", "Poco M2"] },
-            { itemType: "ব্যাটারি", batteryCode: "BN54", models: ["Redmi Note 10", "Redmi Note 10S", "Poco M5s"] },
-            { itemType: "ব্যাটারি", batteryCode: "BP51", models: ["Redmi Note 12 4G", "Redmi Note 12 5G", "Poco X5 5G"] },
-            { itemType: "ব্যাটারি", batteryCode: "BP41", models: ["Redmi 12 4G", "Redmi 12 5G", "Redmi 13C", "Poco C65"] },
-            { itemType: "ব্যাটারি", batteryCode: "BLP741", models: ["OnePlus 7", "OnePlus 7T"] },
-            { itemType: "ব্যাটারি", batteryCode: "EB-BG973ABU", models: ["Samsung Galaxy S10"] },
-            { itemType: "ব্যাটারি", batteryCode: "BLP845", models: ["Realme 8 5G", "Realme 8s 5G", "Realme Narzo 30 5G"] },
-            { itemType: "ব্যাটারি", batteryCode: "BLP807", models: ["Realme 7 Pro", "Realme 8", "Realme 8 Pro"] },
-            { itemType: "ব্যাটারি", batteryCode: "BL-T39", models: ["Oppo A5 2020", "Oppo A9 2020", "Realme 5", "Realme 5i"] },
-            { itemType: "ব্যাটারি", batteryCode: "BLP839", models: ["Oppo Reno 6", "Oppo F19 Pro+", "Realme X7 Pro"] },
-            { itemType: "ব্যাটারি", batteryCode: "BLP923", models: ["Realme C55", "Realme C53", "Realme C51", "Realme Note 50"] },
-            { itemType: "ব্যাটারি", batteryCode: "TLP038B1", models: ["Alcatel 1S 2019", "Alcatel 3 2019"] },
-            { itemType: "ব্যাটারি", batteryCode: "TLP029A1", models: ["Alcatel A3", "Alcatel Pop 4S"] },
-            { itemType: "ব্যাটারি", batteryCode: "BL-T36", models: ["LG G7 ThinQ", "LG G7 One"] },
-            { itemType: "ব্যাটারি", batteryCode: "EB-BG988ABY", models: ["Samsung Galaxy S20 Ultra"] },
-            { itemType: "ব্যাটারি", batteryCode: "EB-BA715ABY", models: ["Samsung Galaxy A71"] },
-            { itemType: "ব্যাটারি", batteryCode: "EB-BA125ABY", models: ["Samsung A12", "Samsung M12", "Samsung F12", "Samsung A02"] },
-            { itemType: "ব্যাটারি", batteryCode: "EB-BA156ABY", models: ["Samsung A15 4G", "Samsung A15 5G", "Samsung F15", "Samsung M15"] },
-            { itemType: "ব্যাটারি", batteryCode: "BL-49FX", models: ["Tecno Spark 7", "Infinix Smart 5", "Itel Vision 1 Plus"] },
-            { itemType: "ব্যাটারি", batteryCode: "BL-39GT", models: ["Tecno Spark 4", "Infinix Hot 8", "Tecno Camon 12"] },
-            { itemType: "ব্যাটারি", batteryCode: "BL-50CT", models: ["Infinix Smart 7", "Tecno Spark 10", "Itel A60", "Itel P40"] },
-            { itemType: "ব্যাটারি", batteryCode: "BL-50UT", models: ["Infinix Smart 8", "Tecno Spark 20", "Infinix Hot 40i", "Itel P55"] },
-            { itemType: "ব্যাটারি", batteryCode: "BL-50XT", models: ["Infinix Hot 50 5G", "Infinix Smart 9", "Tecno Spark 30", "Itel A80", "Itel P65"] },
-            { itemType: "ব্যাটারি", batteryCode: "BT42", models: ["Walton Primo EF9", "Primo GF7"] },
-
-            { itemType: "ব্যাটারি", batteryCode: "EB-BA105ABU", models: ["Samsung A10", "Samsung A10s", "Samsung M10"] },
-            { itemType: "ব্যাটারি", batteryCode: "EB-BA026ABY", models: ["Samsung A02s", "Samsung A03", "Samsung A03s", "Samsung A04", "Samsung A04e"] },
-            { itemType: "ব্যাটারি", batteryCode: "EB-BA136ABY", models: ["Samsung A13 4G", "Samsung A13 5G", "Samsung A23 4G", "Samsung A23 5G", "Samsung A04s"] },
-            { itemType: "ব্যাটারি", batteryCode: "EB-BA146ABY", models: ["Samsung A14 4G", "Samsung A14 5G", "Samsung A05", "Samsung A05s"] },
-            { itemType: "ব্যাটারি", batteryCode: "EB-BA526ABY", models: ["Samsung A52 4G", "Samsung A52 5G", "Samsung A53 5G"] },
-            { itemType: "ব্যাটারি", batteryCode: "EB-BA546ABY", models: ["Samsung A54 5G", "Samsung A55 5G", "Samsung A34 5G", "Samsung A35 5G"] },
-            { itemType: "ব্যাটারি", batteryCode: "BN41 / BN48", models: ["Redmi Note 4", "Redmi Note 4X", "Redmi Note 6 Pro"] },
-            { itemType: "ব্যাটারি", batteryCode: "BN59", models: ["Redmi 9A", "Redmi 9C", "Redmi 9i", "Redmi 10A", "Poco C3", "Poco C31"] },
-            { itemType: "ব্যাটারি", batteryCode: "BN5A / BN5C / BN5D", models: ["Redmi 10", "Redmi 10 Prime", "Redmi 10C", "Redmi 12C", "Poco C40", "Poco C55"] },
-            { itemType: "ব্যাটারি", batteryCode: "BN5E / BN5J", models: ["Redmi A1", "Redmi A1 Plus", "Redmi A2", "Redmi A2 Plus", "Poco C50"] },
-            { itemType: "ব্যাটারি", batteryCode: "BP42 / BP43", models: ["Redmi Note 11", "Redmi Note 11S", "Redmi Note 13 4G", "Redmi Note 13 5G"] },
-            { itemType: "ব্যাটারি", batteryCode: "BLP673 / BLP681", models: ["Oppo A3s", "Oppo A5", "Realme 2", "Realme C1", "Realme C2", "Oppo A1k"] },
-            { itemType: "ব্যাটারি", batteryCode: "BLP729", models: ["Oppo A5s", "Oppo A7", "Oppo A12", "Realme 3", "Realme 3i"] },
-            { itemType: "ব্যাটারি", batteryCode: "BLP711 / BLP721", models: ["Oppo F11", "Oppo F11 Pro", "Oppo A31"] },
-            { itemType: "ব্যাটারি", batteryCode: "BLP793 / BLP805 / BLP877", models: ["Realme C11", "Realme C12", "Realme C15", "Oppo A15", "Oppo A15s", "Realme C20", "Realme C21", "Realme C25"] },
-            { itemType: "ব্যাটারি", batteryCode: "BLP883", models: ["Realme C30", "Realme C31", "Realme C33", "Realme C35", "Oppo A16", "Oppo A17", "Oppo A18"] },
-            { itemType: "ব্যাটারি", batteryCode: "BLP915 / BLP955 / BLPA03", models: ["Oppo A38", "Oppo A57", "Oppo A58", "Oppo A60", "Oppo A78", "Realme C61", "Realme C63", "Realme C65", "Realme C75"] },
-            { itemType: "ব্যাটারি", batteryCode: "BL-49ET / BL-49HT / BL-49JT / BL-49KT / BL-49PT", models: ["Infinix Hot 10", "Infinix Hot 11", "Infinix Hot 12", "Infinix Note 10", "Infinix Note 11", "Infinix Note 12", "Tecno Spark 6", "Tecno Spark 8", "Tecno Spark 9", "Tecno Pop 5", "Tecno Pova 2", "Tecno Pova 3", "Tecno Camon 16", "Tecno Camon 18", "Tecno Camon 19", "Tecno Camon 20"] },
-            { itemType: "ব্যাটারি", batteryCode: "BL-5C / BL-4C / BL-5CB", models: ["Nokia 1110", "Nokia 1200", "Nokia 1280", "Nokia 105", "Nokia 106", "Nokia 110", "Symphony Button", "Walton Button", "Itel Button"] },
-            { itemType: "ব্যাটারি", batteryCode: "EB-B130AE / AB463446BU", models: ["Samsung Guru 1200", "Samsung E1200", "Samsung E1205", "Samsung B110E", "Samsung B310E"] },
-
-            /* --- অতিরিক্ত নতুন ইউনিভার্সাল ব্যাটারি কম্বো --- */
-            { itemType: "ব্যাটারি", batteryCode: "EB-BA217ABY", models: ["Samsung A21s", "Samsung Galaxy A21s", "SM-A217F"] },
-            { itemType: "ব্যাটারি", batteryCode: "EB-BA315ABY", models: ["Samsung A31", "Samsung Galaxy A31", "SM-A315F"] },
-            { itemType: "ব্যাটারি", batteryCode: "BN52", models: ["Redmi Note 8 Pro"] },
-            { itemType: "ব্যাটারি", batteryCode: "BM53", models: ["Redmi Note 9 4G", "Redmi 9 Power", "Poco M3"] },
-            { itemType: "ব্যাটারি", batteryCode: "BLP875", models: ["Oppo A57 4G", "Oppo A77 4G", "Oppo A78 4G"] },
-            { itemType: "ব্যাটারি", batteryCode: "BL-49DT", models: ["Tecno Spark 10 Pro", "Tecno Camon 20", "Tecno Spark 20 Pro"] }
-        ]
+      displayCombos: [
+        { itemType: "ডিসপ্লে", comboName: "Samsung J2 ইউনিভার্সাল AMOLED কম্বো", models: ["Samsung J2 (2015) J200", "Samsung J2 (2016) J210", "Samsung J2 Pro (2018) J250", "Samsung J2 Core J260", "Samsung J2 Prime G532", "Samsung J2 Ace G530", "Samsung J2 4G", "Samsung J5 (2015) J500", "Samsung J7 (2015) J700", "Samsung J1 (2016) J120"] },
+        { itemType: "ডিসপ্লে", comboName: "Walton Primo GH11 কম্বো", models: ["Walton Primo GH11", "Walton Primo GH10", "Walton Primo R9"] },
+        { itemType: "ডিসপ্লে", comboName: "Walton Primo RX9 কম্বো", models: ["Walton Primo RX9", "Walton Primo RX8", "Walton Primo S7 Pro"] },
+        { itemType: "ডিসপ্লে", comboName: "Motorola Moto E7 Plus কম্বো", models: ["Motorola Moto E7 Plus", "Moto E7 Power", "Moto G10", "Moto G20", "Moto G30"] },
+        { itemType: "ডিসপ্লে", comboName: "Motorola Edge 30 Fusion কম্বো (OLED Curve)", models: ["Motorola Edge 30 Fusion", "Motorola Edge 40 Neo", "Motorola Edge 50 Fusion"] },
+        { itemType: "ডিসপ্লে", comboName: "Walton Primo S8 কম্বো", models: ["Walton Primo S8", "Walton Primo S8 Mini"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme 5 কম্বো", models: ["Realme 5", "Realme 5s", "Realme 5i", "Realme C3", "Realme 10A", "Realme 20A", "Oppo A5 2020", "Oppo A9 2020", "Oppo A31 2020"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme C55 কম্বো", models: ["Realme C55", "Realme 11x 5G", "Realme 11 5G", "Realme C67 5G", "Realme K11x", "Realme N55", "Realme Narzo 60x 5G", "Oppo F23 5G", "Oppo A58 4G", "Oppo A98 5G", "Oppo A1x 5G", "Oppo A79 5G", "OnePlus Nord CE 3 Lite 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme C11 কম্বো", models: ["Realme C11", "Realme C12", "Realme C15", "Realme Q2i 5G", "Realme Narzo 20", "Realme Narzo 30A", "Oppo A15", "Oppo A15s", "Oppo A16e", "Oppo A16k"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo V20 OLED কম্বো", models: ["Vivo V20", "Vivo V23e", "Vivo Y75", "Vivo V21e", "Vivo Y70", "Vivo X50 Lite", "Vivo Y55", "Vivo Y51 OLED", "Vivo V20 2021", "Vivo V21 4G", "Vivo Y73 4G", "Vivo V28", "Vivo Y75 4G", "iQOO Z6 4G"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo V27 5G OLED Curve কম্বো", models: ["Vivo V27 5G", "Vivo S16", "Vivo Y78 Plus", "Vivo V29e", "Vivo V29 Lite 5G", "Vivo V200 Pro", "Vivo T2 Pro 5G", "Vivo V27 Pro 5G", "Vivo V29 SE 5G", "Vivo Y78 5G", "Vivo V30e 5G", "Vivo Y300 Plus 5G", "iQOO Z7 Pro", "Vivo S16 Pro", "Vivo S17e"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme 6 কম্বো", models: ["Realme 6", "Realme 6i", "Realme 7", "Realme 6s", "Realme Narzo 20 Pro", "Realme Narzo 30"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme XT কম্বো", models: ["Realme XT", "Realme K5", "Realme K1", "Oppo Reno Z", "Oppo R15x", "Realme X2", "Oppo K1"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme C2 কম্বো", models: ["Realme C2", "Oppo A1k"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo A3S কম্বো", models: ["Oppo A3S", "Oppo A5", "Realme 2", "Realme C1", "Oppo AX5", "Oppo A12e"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo F1s কম্বো", models: ["Oppo F1s", "Oppo A59 Old"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo A18/A57 কম্বো", models: ["Oppo A18", "Oppo A38", "Oppo A59 5G", "Oppo A57 5G", "Oppo A57s", "Oppo A57a", "Oppo A77", "Oppo A77s", "Oppo K10 5G", "Oppo A17", "Oppo A17k", "Oppo A57 2020", "Oppo A58 5G", "Oppo A78 5G", "OnePlus Nord N20 SE", "Oppo A58x 5G", "Oppo A56s 5G", "Oppo A57e", "Oppo A2x 5G", "Oppo A3b", "Oppo A1x 5G", "Oppo A2m 5G", "OnePlus Nord N300 5G", "Oppo A77 5G", "Oppo A57 New"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme 2 Pro কম্বো", models: ["Realme 2 Pro", "Realme U1", "Oppo F9", "Oppo F9 Pro"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo A53 কম্বো", models: ["Oppo A53", "Oppo A53s", "Oppo A53 2020", "Oppo A54 4G", "Oppo A55 4G", "Oppo A11s", "Realme Narzo 20", "Realme 7i", "Oppo A33", "Oppo A54", "Oppo A32", "Realme C17", "OnePlus Nord N100"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme Narzo N53 কম্বো", models: ["Realme Narzo N53", "Realme C53", "Realme C51", "Realme Note 50", "Realme Note 60"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme C30 কম্বো", models: ["Realme C30", "Realme C30s", "Realme C33", "Realme Narzo 50i Prime", "Realme C30f"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme C25/A16 কম্বো", models: ["Realme C25", "Realme C25s", "Realme Narzo 50A", "Oppo A16", "Oppo A16s", "Oppo A54s", "Oppo A53s 5G", "Oppo A55 5G", "Oppo A56 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme C20 কম্বো", models: ["Realme C20", "Realme C11 2021", "Realme Narzo 50i", "Realme C21"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme Narzo 10A কম্বো", models: ["Realme Narzo 10A", "Realme Narzo 20A"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo A5S কম্বো (Wide)", models: ["Oppo A5S", "Oppo A7", "Oppo A12", "Oppo A11k", "Realme 3", "Realme 3i", "Oppo A21", "Oppo A20", "Oppo A22", "Oppo A24", "CPH2083", "CPH1901", "RMX1825", "RMX1827"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme 8i কম্বো", models: ["Realme 8i", "Realme 9i", "Oppo A96", "Realme Narzo 50", "Oppo K10"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo A52 কম্বো", models: ["Oppo A52", "Oppo A72", "Oppo A92", "Oppo A52 2020", "Oppo A92 2020", "Oppo A72 2020"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme C35 কম্বো", models: ["Realme C35", "Realme Narzo 50A Prime"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme C21Y কম্বো", models: ["Realme C21Y", "Realme C25Y"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo K3 কম্বো", models: ["Oppo K3", "Oppo Reno 2Z", "Oppo Reno 2F", "Realme X"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo A54 5G কম্বো", models: ["Oppo A54 5G", "Oppo A74 5G", "Oppo A93 5G", "Realme Q3", "OnePlus Nord N200"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme 8 5G কম্বো", models: ["Realme 8 5G", "Realme 8s 5G", "Realme Narzo 30 5G", "Oppo A93", "Realme Q3i", "Oppo A93s 5G", "Realme V13 5G", "Oppo K9x", "Realme 9 5G", "RMX3381", "RMX3388", "RMX3241"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo F19/A95 কম্বো (OLED)", models: ["Oppo F19", "Oppo F19 Pro", "Oppo F19s", "Oppo A95 4G", "Oppo A95 5G", "Oppo A94 5G", "Oppo A96 5G", "Oppo Reno 5Z", "Oppo Reno 7Z", "Oppo Reno 6Z", "Oppo Reno 8Z", "Oppo Reno 5F", "Oppo Reno 5 Lite", "Oppo Reno 6 Lite", "Oppo Reno 7 Lite", "Oppo Reno 8 Lite", "Oppo A94 4G", "Oppo A74 4G", "Realme X7", "Realme X7 5G", "Realme 7 Pro", "Realme Q2 5G", "Realme V15", "Oppo Reno 4 SE 5G", "Realme 8", "Realme 8 Pro", "Oppo F21 Pro 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo F15 কম্বো", models: ["Oppo F15", "Oppo F17", "Oppo A73", "Oppo Reno 3", "Oppo A91", "Oppo K7", "Oppo Reno 3 SE", "Find X2 Lite"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme 9i 5G কম্বো", models: ["Realme 9i 5G", "Realme 10 5G", "Realme 10s"] },
+        { itemType: "ডিসপ্লে", comboName: "OnePlus 10R 5G কম্বো", models: ["OnePlus 10R 5G", "OnePlus 10T 5G", "Oppo Reno 8 Pro 5G", "OnePlus Ace", "Realme GT Neo 3"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme 9 Pro 5G কম্বো", models: ["Realme 9 Pro 5G", "Realme 9 Pro", "OnePlus Nord CE 2 Lite 5G", "RMX3471", "CPH2381"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo Reno 7 4G কম্বো (OLED)", models: ["Oppo Reno 7 4G", "Realme 11 4G", "Oppo Reno 7 5G", "Oppo Reno 8 4G", "Oppo Reno 8 5G", "Realme 9 4G", "Realme 9 Pro Plus 5G", "Realme 10 4G", "Oppo F21 Pro 4G", "Oppo F21s Pro 5G", "Oppo Find X5 Lite 5G", "OnePlus Nord CE2 5G", "Oppo A78 4G", "Oppo Reno 8T", "Realme Narzo 7 SE 5G", "Realme Narzo 50 Pro 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme 13 Pro Plus 5G কম্বো", models: ["Realme 13 Pro Plus 5G", "OnePlus Nord CE4 Lite", "Realme 12 4G", "Oppo A60", "Oppo A80", "Realme C65 4G", "Realme C65 5G", "Realme C63 5G", "Oppo A40m", "Realme Narzo N65 5G", "Oppo A3 5G", "Oppo A3x", "Oppo A3x 5G", "Oppo A3 Pro 5G", "Oppo A12x 5G", "Oppo A14x 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme X Super Zoom কম্বো", models: ["Realme X Super Zoom", "Realme X50 5G", "Realme X3"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo A9 কম্বো", models: ["Oppo A9", "Oppo F11", "Oppo A9x"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme C63 4G কম্বো", models: ["Realme C63 4G", "Realme C61", "Realme Narzo N63"] },
+        { itemType: "ডিসপ্লে", comboName: "OnePlus 9R কম্বো", models: ["OnePlus 9R", "OnePlus 8T"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme 1 কম্বো", models: ["Realme 1", "Oppo F5 Youth"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo Reno 12F / Nord CE4 Lite কম্বো", models: ["Oppo Reno 12F 4G", "Oppo Reno 12F 5G", "Realme Narzo 70 Pro", "Oppo F27", "Oppo Reno 12FS 4G", "Oppo Reno 12FS 5G", "Realme 12 Plus", "Realme Narzo 70", "Realme P1 5G", "Realme P3 5G", "Realme Narzo 70 Turbo", "OnePlus Nord CE 4 Lite", "Realme Neo 7X", "Oppo K12x"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo Reno 5 4G কম্বো (OLED)", models: ["Oppo Reno 5 4G", "Oppo Reno 5 5G", "Oppo Reno 6 5G", "Oppo Reno 6 4G", "OnePlus Nord 2 5G", "OnePlus Nord CE 5G", "OnePlus Nord 2T 5G", "Realme GT Master Edition", "Realme X7 Max 5G", "Realme GT Neo 2T 5G", "Realme GT Neo Fast", "Realme Q3 Pro", "Realme GT", "Realme GT Neo", "Find X3 Lite 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme 10 Pro Plus 5G কম্বো (Curve OLED)", models: ["Realme 10 Pro Plus 5G", "Realme 11 Pro 5G", "Realme 11 Pro Plus 5G", "Realme 12 Pro 5G", "Realme 12 Pro Plus 5G", "Realme P1 Pro 5G", "Oppo F27 Pro Plus 5G", "Oppo Reno 11 5G", "Oppo Reno 10 5G", "Oppo Reno 10 Pro 5G", "Oppo Reno 11 Pro 5G", "Oppo Reno 8T 5G", "Realme Narzo 60 Pro 5G", "Oppo Reno 9 5G", "Oppo Reno 9 Pro 5G", "Oppo A1 Pro 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo K12 কম্বো", models: ["Oppo K12", "OnePlus ACE 4", "OnePlus Nord CE 3", "OnePlus Nord CE 4", "Oppo K11", "Oppo Reno 11F", "Oppo F25 Pro 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo A76 কম্বো", models: ["Oppo A76", "Oppo A36"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo K12x / Reno 13F কম্বো", models: ["Oppo K12x", "OnePlus Nord CE4 Lite 5G", "Oppo F27 5G", "Oppo Reno 12F", "Oppo Reno 12FS", "Oppo Reno 12FS 5G", "Oppo Reno 12F 5G", "Realme 12", "Realme 13+ 5G", "Narzo 70 Turbo", "Realme 13 Pro", "Realme 13 4G", "Oppo Reno 13F", "Oppo Reno 13F 5G", "Oppo Reno 14F"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme P3x / C75 কম্বো", models: ["Realme P3x", "Realme 14x", "Realme C75 4G", "Realme C75 5G", "Realme C75x", "Realme 14 5G", "Realme 14 Pro 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo Reno 3 Pro 5G কম্বো", models: ["Oppo Reno 3 Pro 5G", "Oppo Reno 4 Pro 5G", "OnePlus 8", "Oppo Find X2 Neo 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme 12 5G কম্বো", models: ["Realme 12 5G", "Realme 12x 5G", "Realme C67 4G", "Realme Narzo 70x 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo Find X6 কম্বো", models: ["Oppo Find X6", "OnePlus 11R", "OnePlus Ace 2"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme 6 Pro কম্বো", models: ["Realme 6 Pro", "Oppo A92s", "Oppo Reno 4Z 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "OnePlus Nord কম্বো", models: ["OnePlus Nord", "Realme X50 Pro"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme Narzo 30 Pro কম্বো", models: ["Realme Narzo 30 Pro", "Oppo A72 5G", "Oppo A73 5G", "Oppo A53 5G", "Oppo A92 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y11 কম্বো", models: ["Vivo Y11", "Vivo Y12", "Vivo Y15", "Vivo Y17", "Vivo U10", "Vivo Y3"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y20 কম্বো", models: ["Vivo Y20", "Vivo Y20G", "Vivo Y12G", "Vivo Y01", "Vivo Y20a", "Vivo Y20t", "Vivo Y20s", "Vivo Y20i", "Vivo Y20sg", "Vivo Y12s", "Vivo Y12a", "Vivo Y20e", "Vivo Y30g", "Vivo Y31s 5G", "Vivo Y15a", "Vivo Y11s", "Vivo Y12d", "Vivo Y15s", "iQOO U1x"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y19 কম্বো", models: ["Vivo Y19", "Vivo U20", "Vivo Y5S", "Vivo U3X", "iQOO Z5i"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y03 কম্বো", models: ["Vivo Y03", "Vivo Y18", "Vivo T3 Lite 5G", "Vivo Y28s 5G", "Vivo Y18e", "Vivo Y18i", "Vivo Y18s", "Vivo Z9 Lite 5G", "Vivo Y28e 5G", "Vivo Y03t"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y22 কম্বো", models: ["Vivo Y22", "Vivo Y17s", "Vivo Y22s", "Vivo Y22 New", "Vivo Y28 5G", "Vivo Y33t", "Vivo Y36i", "Vivo Y36", "Vivo Y12 New"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y91 কম্বো", models: ["Vivo Y91", "Vivo Y91i", "Vivo Y90", "Vivo Y91c", "Vivo Y93", "Vivo Y95", "Vivo Y1S"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y79 কম্বো", models: ["Vivo Y79", "Vivo V7 Plus", "Vivo Y79a"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y02 কম্বো", models: ["Vivo Y02", "Vivo Y02t", "Vivo Y02 New", "Vivo Y02a"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y71 কম্বো", models: ["Vivo Y71", "Vivo Y71i", "Vivo V7"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo S1 কম্বো (OLED)", models: ["Vivo S1", "Vivo S1 Pro", "Vivo Z1x", "Vivo Y7s", "Vivo Y9s"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo V17 কম্বো", models: ["Vivo V17", "Vivo V19 Neo"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Z1 Pro কম্বো", models: ["Vivo Z1 Pro", "Vivo Z5x"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo V28 কম্বো", models: ["Vivo V28", "Vivo Y73", "Vivo V23e 5G", "Vivo Y75 4G"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo T1 Pro কম্বো (OLED)", models: ["Vivo T1 Pro", "Vivo V25e 5G", "Vivo V25 5G", "Vivo V21 5G", "Vivo S15e", "Vivo S9e"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo V11 কম্বো", models: ["Vivo V11", "Vivo V11i", "Vivo Z3i", "Vivo Y97", "Vivo Z3"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y81 কম্বো", models: ["Vivo Y81", "Vivo Y81i", "Vivo Y83", "Vivo Y83 Pro", "Vivo Y81s"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo V9 কম্বো", models: ["Vivo V9", "Vivo V9 Youth", "Vivo V9 Pro", "Vivo Y85"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y21 কম্বো", models: ["Vivo Y21", "Vivo Y21s", "Vivo Y21a", "Vivo Y21e", "Vivo Y21t", "Vivo Y21g", "Vivo Y02s", "Vivo Y16", "Vivo Y30 5G", "Vivo Y15a", "Vivo Y15c", "Vivo Y32", "Vivo Y33 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y51 2020 কম্বো", models: ["Vivo Y51 2020", "Vivo Y31 2020", "Vivo Y73", "Vivo Y72s", "Vivo Y53s", "iQOO Z3", "iQOO U3", "iQOO U3x", "Vivo Y33s", "Vivo Y31", "Vivo Y15a", "Vivo T2x", "Vivo Y72 5G", "Vivo Y55s 5G", "Vivo Y76 5G", "Vivo Y76s 5G", "Vivo Y75 5G", "Vivo Y77 5G", "Vivo Y56 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo T2x 5G কম্বো", models: ["Vivo T2x 5G", "Vivo Y56 New", "Vivo Y55s", "Vivo Y77 5G", "Vivo Y72 5G", "Vivo Y72t", "Vivo Y56 5G", "Vivo Y75 5G", "Vivo T1 5G", "iQOO Z6 5G", "iQOO Z6 Lite 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y27 5G কম্বো", models: ["Vivo Y27 5G", "Vivo Y27s", "Vivo Y35 Plus", "Vivo Y27 4G", "Vivo Y36 4G"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y35 কম্বো", models: ["Vivo Y35", "Vivo Y35 New"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo V21e 5G কম্বো", models: ["Vivo V21e 5G", "Vivo S10e", "Vivo S6", "Vivo S7e", "Vivo Y73s", "Vivo Y71t", "Vivo Y55 4G", "Vivo X50", "Vivo G1"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y28 4G কম্বো", models: ["Vivo Y28 4G", "Vivo Y38 5G", "Vivo Y19s", "Vivo Y29 4G"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y30 4G কম্বো", models: ["Vivo Y30 4G", "Vivo Y50"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo V5 কম্বো", models: ["Vivo V5", "Vivo Y67"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y78T কম্বো", models: ["Vivo Y78T", "Vivo Y78", "Vivo Z8", "Vivo Z8X", "Vivo Y100i", "iQOO Z7X", "Vivo Y36 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo V15 Pro কম্বো (OLED)", models: ["Vivo V15 Pro", "Vivo X27"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo V11 Pro কম্বো (OLED)", models: ["Vivo V11 Pro", "Vivo X23"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo V20 Pro কম্বো (OLED)", models: ["Vivo V20 Pro", "Vivo S7", "Vivo S7T"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo V23 5G কম্বো (OLED)", models: ["Vivo V23 5G", "Vivo S9", "Vivo S10", "Vivo S10 Pro", "Vivo S12 Pro"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo X60 কম্বো (OLED)", models: ["Vivo X60", "Vivo X70", "Vivo V2045"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo iQOO 007 কম্বো", models: ["Vivo iQOO 007", "iQOO Neo 5S", "iQOO Neo 5", "Vivo S15"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y100 কম্বো", models: ["Vivo Y100", "Vivo Y100A", "Vivo Y100 T2 5G", "iQOO Z7 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y200 5G কম্বো", models: ["Vivo Y200 5G", "Vivo Y200e 5G", "Vivo Y100", "Vivo T3 5G", "Vivo V29e", "iQOO Z6 5G", "Vivo T3"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y52s কম্বো", models: ["Vivo Y52s", "Vivo Y75 5G", "Vivo Y72", "iQOO Z3", "Vivo Y51", "Vivo Y53s"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo T4x 5G / Y58 কম্বো", models: ["Vivo T4x 5G", "iQOO Z10x 5G", "Vivo T3x 5G", "Vivo Y58 5G", "iQOO Z9x", "Vivo Y200i 5G", "Vivo Y39 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo V40e / V50e কম্বো", models: ["Vivo V40e", "Vivo V50e", "Vivo T3 Pro", "iQOO Z9s", "iQOO Z9s Pro", "iQOO Z10"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y19e / Y04 কম্বো", models: ["Vivo Y19e", "Vivo Y04", "Vivo Y19 5G", "Vivo Y29s 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo T1x কম্বো", models: ["Vivo T1x", "Vivo Y33s"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix X657 / Itel Vision 1 Plus কম্বো", models: ["Infinix X657", "Infinix X657C", "Infinix X657B", "Itel Vision 1 Plus", "Itel Vision 1 Pro", "Itel Vision 2S", "Itel P36", "Itel P37", "Itel S16", "Infinix Smart 5A", "Infinix Smart 5", "Infinix Hot 10 Lite"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix Smart HD কম্বো", models: ["Infinix Smart HD 2021", "X612", "X612bb"] },
+        { itemType: "ডিসপ্লে", comboName: "Tecno KE5 কম্বো", models: ["Tecno KE5", "Tecno KE5S", "Tecno KE5K", "Tecno Spark 6 Go", "Tecno Spark Go 2020", "Tecno Spark Go 2021"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix Smart 6 HD কম্বো", models: ["Infinix Smart 6 HD", "Infinix Smart HD 2022", "Infinix Hot 12i", "Infinix Hot 20i", "X6511c", "X6512", "X665"] },
+        { itemType: "ডিসপ্লে", comboName: "KG5 / Tecno POP 5 LTE কম্বো", models: ["Tecno POP 5 LTE", "BD4", "BD4J", "KG5H", "KG5M", "Tecno POP 5 PRO", "BD4A", "BD4H", "BD4I", "Tecno Spark Go 2022"] },
+        { itemType: "ডিসপ্লে", comboName: "Itel A60 / Infinix Smart 7 কম্বো", models: ["Itel A60", "Itel A60s", "Infinix Smart 7", "Tecno Spark 10", "Tecno Pop 7 Pro", "Tecno Pop 7", "Tecno Spark 10c", "Itel P40", "Tecno Spark Go 2023", "Tecno Spark 10 5G", "Infinix Smart 7 HD", "X6517", "X669", "BF6", "X6516", "X6515", "KI5q", "KI5n", "KI5k", "BF7", "BF7h", "BF7n", "BF7s", "P662L", "KI8", "X669C", "Itel A70", "Itel A50", "Itel S23", "Samsung A05s", "Itel P55 5G", "Infinix Hot 30i", "ZTE A34", "ZTE A54"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix Hot 9 Play কম্বো", models: ["Infinix Hot 9 Play", "Infinix Smart 4 Plus", "X680b", "X680c", "X680", "X680f"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix Hot 10 Play কম্বো", models: ["Infinix Hot 10 Play", "Infinix Hot 11 Play", "Tecno Pova Neo", "LE6", "Tecno Spark 7", "Itel P37 Pro", "Itel Vision 2 Plus", "P681L", "P681LM", "X688", "X688b", "X688c", "Le6h", "Kf7"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix Hot 10 কম্বো", models: ["Infinix Hot 10", "Tecno Pova 1", "Tecno Pova", "Tecno Camon 16", "Infinix Hot 10i", "Tecno Spark 6", "Infinix Note 8i", "X683", "X682b", "CE7", "CE7i", "X682c", "X682", "LD7", "LD7j", "X683c", "Ke7"] },
+        { itemType: "ডিসপ্লে", comboName: "KG6K / SPARK 8 কম্বো", models: ["Tecno Spark 8", "Itel A58 PRO", "Infinix Smart 6 Plus", "Itel S17", "Itel A58", "A661W", "S661W", "A661L", "Itel A58 Pro", "Itel A49", "X6511g"] },
+        { itemType: "ডিসপ্লে", comboName: "Itel Vision 3 কম্বো", models: ["Itel Vision 3", "S661L", "Tecno Spark 9", "Itel S18", "Tecno Spark 8c", "Tecno Spark 9t", "Itel Vision 5", "Itel P38", "KG5P", "KG5J", "KG5K", "KH6", "KG5KS", "KG5Q"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix Note 11 কম্বো", models: ["Infinix Note 11", "Infinix Note 12 Turbo", "Infinix Note 12 5G", "Infinix Note 12 Pro", "X663", "X663d", "X676b", "X670", "X671", "X6716"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix Smart 6 Plus কম্বো", models: ["Infinix Smart 6 Plus", "Infinix Hot 10s", "Infinix Hot 10t", "Tecno Spark 7p", "Itel P38 Pro", "Itel Vision 3 Plus", "Infinix Hot 11", "X6823", "X689", "X6823c", "X689b", "X689d", "X689c", "X689f", "kf7j"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix Hot 12 কম্বো", models: ["Infinix Hot 12", "Infinix Note 12i", "Infinix Hot 20", "Infinix Hot 20 Play", "Tecno Pova Neo 2", "Infinix Hot 12 Play", "Itel P40 Plus", "X6816c", "X6816d", "X6816", "X6817", "X6819", "X6825", "X6826", "Lg6", "Lg6n", "Tecno Pova 4", "Lg7n"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix X650 / HOT 8 কম্বো", models: ["Infinix X650", "Infinix X650B", "Infinix X650c", "Infinix X650D", "KC2j", "KC2", "KC8", "CC7", "Infinix HOT 8 Lite", "Tecno Camon 12", "CC7s", "Infinix HOT 8", "Infinix HOT 8 PRO", "Tecno SPARK 4"] },
+        { itemType: "ডিসপ্লে", comboName: "Tecno KF6 / SPARK 7T কম্বো", models: ["Tecno SPARK 7T", "Tecno SPARK 7", "Tecno KG6", "Infinix X659", "Infinix X658", "kf6h", "kf6j", "kg6", "Tecno Spark 8"] },
+        { itemType: "ডিসপ্লে", comboName: "X6525 / Infinix Smart 8 কম্বো", models: ["X6525", "X6526", "X6528", "Infinix Smart 8", "Tecno Spark GO 2024", "Infinix Smart 8 HD", "Tecno Spark 20", "Tecno Spark 20c", "Infinix Hot 40i", "Tecno Pop 8", "Itel P55", "Itel P55+", "Itel P55t", "A666L", "Itel P55 Plus", "Itel S23 Plus", "Itel S23+", "Itel S18 Pro", "Itel S24", "Itel RS4", "BG7", "KJ5", "BG6", "BG6H", "BG6M"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix Hot 9 কম্বো", models: ["Infinix Hot 9", "Infinix Hot 9 Pro", "Infinix Note 7 Lite", "Tecno Camon 15 Air", "Tecno Camon 15", "Tecno Spark 5 Pro", "Tecno Spark 5", "X655c", "X655", "X655D", "X655F", "X656", "DC6", "DC7", "KD7", "KD7S", "KD7H"] },
+        { itemType: "ডিসপ্লে", comboName: "Itel S16 Pro কম্বো", models: ["Itel S16 Pro", "Itel Vision 2", "L6503"] },
+        { itemType: "ডিসপ্লে", comboName: "Tecno Spark 5 Air কম্বো", models: ["Tecno Spark 5 Air", "KD6", "KD6a", "Tecno Spark 6 Air", "KE6", "KE6j", "Tecno Pouvoir 4", "LC7", "KE3", "Tecno Pouvoir 4 Pro", "LC8", "Tecno Spark 2 Air", "Tecno Spark Power 2"] },
+        { itemType: "ডিসপ্লে", comboName: "CK6 / Camon 20 কম্বো", models: ["Tecno Camon 20", "CK6", "CK7", "CK8n", "CK9", "Infinix X6739", "Infinix X678B", "Infinix X6710", "Tecno GT 10 Pro", "Tecno Camon 20 Pro", "Tecno Camon 20 Pro 5G", "CK7n"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix S5 কম্বো", models: ["Infinix S5", "Infinix S5 Lite", "Tecno Camon 12 Air", "KC3", "CC3", "X652"] },
+        { itemType: "ডিসপ্লে", comboName: "X6827 / Hot 20 Pro কম্বো", models: ["Infinix Hot 20 Pro", "X6827", "Tecno Spark 8 Pro", "KG8", "X6812b", "Tecno Camon 17P", "CG7", "Tecno Pova", "LE6j", "Neo 5G", "Infinix Zero 5G", "X6815b", "X6812", "Infinix Hot 11s", "Tecno Camon 18", "CH6", "Tecno Camon 19 Neo", "CH6i", "Infinix Zero 5G 2023", "X6815d", "Tecno Camon 18P", "CH7n"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix X693 / Note 10 কম্বো", models: ["Infinix X693", "Infinix NOTE 10", "Tecno POVA 2", "Tecno POVA 5G", "Tecno POVA 3", "LE7", "LE8", "LF7", "Infinix X698", "Infinix X697", "Infinix NOTE 11i", "Infinix NOTE 11S", "Infinix NOTE 11 PRO"] },
+        { itemType: "ডিসপ্লে", comboName: "X6831 / Hot 40 কম্বো", models: ["X6831", "X6833B", "X3838", "X6711", "X6838", "X6837", "X6832", "X6836", "Li6", "LH8n", "Tecno Pova 5 Pro 5G", "Lava Storm 5G", "LXX508", "Lava Blaze Pro 5G", "LXX506", "X8636", "Infinix Hot 40", "Kj6", "Ki7", "Kj8", "Tecno Spark 20 Pro 5G", "L7n", "Tecno Pova 5", "Tecno Spark 10 Pro", "Infinix Hot 30 5G", "Infinix Note 30 5G", "Infinix Hot 40 Pro", "Pova 5 Pro 5G", "LH7n", "Infinix Note 40x 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Itel A06 কম্বো", models: ["Itel A06", "Itel A50c", "Itel A669W", "Itel A669L"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix Hot 12 / Pop 6 Pro কম্বো", models: ["X668", "X668c", "Infinix Hot 12", "Infinix Hot 12 Pro", "Tecno Pop 6 Pro", "BE4", "BE8", "X668C", "BE8i", "KH6"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix Smart 4 কম্বো", models: ["Infinix Smart 4", "Tecno Pop 3 Plus", "BB4k", "BB4", "X653c", "X653"] },
+        { itemType: "ডিসপ্লে", comboName: "Tecno CC6 কম্বো", models: ["Tecno CC6", "Infinix X655", "Tecno KD7", "Infinix X652b", "Tecno KC3", "Tecno KD7h", "Tecno CD7", "X655c", "X656", "C653c", "X6524", "Tecno CD6"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix Hot 50 5G / Smart 9 / Spark 30 কম্বো", models: ["Infinix Hot 50 5G", "X6720", "Infinix Hot 50i", "X6531", "Infinix Smart 9", "X6532", "Tecno Spark Go 1", "KL4", "Tecno Spark 30 5G", "KL8", "Itel P65", "Itel P671L", "Tecno Spark 30c", "KL5n", "Itel A80", "Itel A671LC", "Tecno Pova 6 Neo 5G", "KLt", "Tecno Pop 9 5G", "KL8h", "Tecno Spark 30c 5G", "X6531B", "X6720b", "X6532c", "Tecno Smart 9 HD", "KL4h", "Tecno Pop 9 4G", "Tecno Spark Go 1s"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix S4 কম্বো", models: ["Infinix S4", "X626", "X627", "Infinix Smart 3 Plus"] },
+        { itemType: "ডিসপ্লে", comboName: "X675 / Hot 11 2022 কম্বো", models: ["X675", "Infinix Hot 11 2022"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix X662 / SPARK 9 PRO কম্বো", models: ["Infinix X662", "KH7H", "Tecno SPARK 9 PRO", "KH7", "KG7", "KG7H", "KG6P", "Infinix HOT 11", "Tecno SPARK 8T", "Tecno SPARK 8P"] },
+        { itemType: "ডিসপ্লে", comboName: "Tecno KC1 কম্বো", models: ["Tecno KC1", "Tecno KC6", "Tecno Spark Go", "Tecno Spark 4 Air"] },
+        { itemType: "ডিসপ্লে", comboName: "TECNO IN1 কম্বো", models: ["TECNO IN1", "Infinix X5515"] },
+        { itemType: "ডিসপ্লে", comboName: "Tecno KB2 কম্বো", models: ["Tecno KB2", "X5516", "iACE2X"] },
+        { itemType: "ডিসপ্লে", comboName: "CG6 / Camon 17 কম্বো", models: ["Tecno Camon 17", "CG6J", "KF8", "Tecno SPARK 7 PRO"] },
+        { itemType: "ডিসপ্লে", comboName: "X687 কম্বো", models: ["X687", "CE9", "Infinix ZERO 8i"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix X695 কম্বো", models: ["Infinix X695", "Infinix NOTE 10 Pro"] },
+        { itemType: "ডিসপ্লে", comboName: "Tecno Camon 19 Pro 5G কম্বো", models: ["Tecno Camon 19 Pro 5G", "CI7", "CI7n", "TECNO CAMON 19 Pro", "CI8", "CI8n", "Camon 19", "CI6", "CI6n"] },
+        { itemType: "ডিসপ্লে", comboName: "TECNO CAMON 30 5G / Note 40 কম্বো", models: ["TECNO CAMON 30 5G", "CL7", "CL7K", "Infinix Note 40 5G", "Infinix X6852", "TECNO Pova 6", "LI7", "TECNO POVA 6 PRO 5G", "LI9", "TECNO CAMON 30", "CL6", "CL6K"] },
+        { itemType: "ডিসপ্লে", comboName: "CH9 / CAMON 18 Premier কম্বো", models: ["CAMON 18 Premier", "CH9"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix X6811 কম্বো", models: ["Infinix X6811", "Infinix Zero X", "Infinix Zero X Pro", "X6811B"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix X622 কম্বো", models: ["Infinix X622", "Infinix X623", "Infinix Hot S3X", "Infinix HOT 6x"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix X625C কম্বো", models: ["Infinix X625C", "Infinix Hot 7", "Infinix X625D", "Infinix Hot 7 Pro"] },
+        { itemType: "ডিসপ্লে", comboName: "KB3 / Spark 3 Pro কম্বো", models: ["Tecno Spark 3 Pro", "KB8", "iSky 3"] },
+        { itemType: "ডিসপ্লে", comboName: "ID3K / Camon i2 কম্বো", models: ["Camon i2", "ID5A", "ID5B", "CF7", "CF8", "Camon i2x", "Camon i Air 2 Plus"] },
+        { itemType: "ডিসপ্লে", comboName: "CG8 / Camon 17 Pro কম্বো", models: ["Tecno CAMON 17 PRO", "Infinix X6810", "Infinix ZERO X NEO"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix X690 কম্বো", models: ["Infinix X690", "Infinix X690B", "Infinix NOTE 7"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix X666 কম্বো", models: ["Infinix X666", "Infinix X666B", "Infinix Hot 20 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix Hot 60i / Spark 40 কম্বো", models: ["Infinix Hot 60i", "X6728", "Tecno Spark Go 2", "KM4", "Tecno Spark 40", "Infinix Hot 60 Pro"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix Smart 10 সিরিজ কম্বো", models: ["Infinix Smart 10", "Infinix Smart 10 NFC", "Infinix Smart 10 Pro", "Infinix Smart 10 Plus", "Infinix Smart 10T", "Infinix Hot 60 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix Note 40 Pro 4G কম্বো", models: ["Infinix Note 40 Pro 4G", "X6850", "Infinix Note 40 Pro 5G", "X6851", "Infinix Note 40 Pro Plus 5G", "X6851B", "Infinix Note 40s", "X6850B", "Infinix Spark 20 Pro Plus", "Kj7", "Infinix Zero 40 4G", "X6860", "X6880", "Infinix Hot 50 Pro Plus", "Infinix Note 50 Pro"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix X6511E কম্বো", models: ["Infinix X6511E", "Infinix X6511D", "Infinix X6511"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung F22 কম্বো", models: ["Samsung F22", "Samsung A22 4G", "Samsung M22"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A12 কম্বো", models: ["Samsung A12", "Samsung M12", "Samsung F12", "Samsung A02", "Samsung M02", "Samsung A32 5G", "Samsung M23 5G", "Samsung A125", "Samsung M127", "Samsung A022", "Samsung M022", "Samsung A326", "Samsung M326"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung M11 কম্বো", models: ["Samsung M11", "Samsung A11"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A04s কম্বো", models: ["Samsung A04s", "Samsung A23", "Samsung A13 5G", "Samsung A136", "Samsung A047", "Samsung A047F"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A04e কম্বো", models: ["Samsung A04e", "Samsung A02s", "Samsung A03s", "Samsung M02s", "Samsung A03", "Samsung A04", "Samsung F04", "Samsung F02s"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung J6 Plus কম্বো", models: ["Samsung J6 Plus", "Samsung J4 Plus"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A10 কম্বো", models: ["Samsung A10", "Samsung M10", "Samsung A10s"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A30 কম্বো (OLED)", models: ["Samsung A30", "Samsung A50", "Samsung A30s", "Samsung A50s", "Samsung A70", "Samsung A70s", "Samsung A707", "Samsung A705"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A15 কম্বো", models: ["Samsung A15", "Samsung A15 5G", "Samsung F15", "Samsung M15", "Samsung A15 4G", "Samsung F15 5G", "Samsung M15 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung M21 কম্বো (OLED)", models: ["Samsung M21", "Samsung M21s", "Samsung M30", "Samsung M30s", "Samsung M31", "Samsung F41", "Samsung M31s", "Samsung M305", "Samsung M315", "Samsung M307", "Samsung F415"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung F62 কম্বো (OLED)", models: ["Samsung F62", "Samsung M62", "Samsung A71 4G", "Samsung A71 5G", "Samsung M51"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A20 কম্বো", models: ["Samsung A20", "Samsung A20s"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A60 কম্বো", models: ["Samsung A60", "Samsung M40"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A01 Core কম্বো", models: ["Samsung A01 Core", "Samsung M01 Core", "Samsung A013", "Samsung M013"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A24 কম্বো (OLED)", models: ["Samsung A24", "Samsung A25", "Samsung F34", "Samsung M34", "Samsung A25 5G", "Samsung M34 5G", "Samsung F36 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A32 4G কম্বো", models: ["Samsung A32 4G", "Samsung M32 4G"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung M01 কম্বো", models: ["Samsung M01", "Samsung A01", "Samsung M015", "Samsung A015"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A05s কম্বো", models: ["Samsung A05s", "Samsung M14 4G", "Samsung A057"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A13 কম্বো", models: ["Samsung A13", "Samsung A13 4G", "Samsung A13 Lite", "Samsung F13", "Samsung M13", "Samsung A135", "Samsung A137"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A14 4G কম্বো", models: ["Samsung A14 4G", "Samsung A14 5G", "Samsung A146", "Samsung A146B", "Samsung A145F"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung M14 5G কম্বো", models: ["Samsung M14 5G", "Samsung F14 5G", "Samsung M146B", "Samsung E146B"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A16 5G / A26 কম্বো", models: ["Samsung A16 5G", "Samsung A16 4G", "Samsung A26 5G", "Samsung A166P", "Samsung F16 5G", "Samsung M16 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A22 5G কম্বো", models: ["Samsung A22 5G", "Samsung F42 5G", "Samsung A22s 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A23 4G কম্বো", models: ["Samsung A23 4G", "Samsung A23 5G", "Samsung F23 5G", "Samsung M23 5G", "Samsung M33 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A51 কম্বো (OLED)", models: ["Samsung A51", "Samsung A51 5G", "Samsung M31s"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A52 5G কম্বো (OLED)", models: ["Samsung A52 5G", "Samsung A52 4G", "Samsung A52s 4G"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A53 5G কম্বো (OLED)", models: ["Samsung A53 5G", "Samsung A53 4G"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A55 5G / A36 কম্বো (OLED)", models: ["Samsung A55 5G", "Samsung A35 5G", "Samsung M35 5G", "Samsung A36 5G", "Samsung A56 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung M52 5G কম্বো (OLED)", models: ["Samsung M52 5G", "Samsung M53 5G", "Samsung M54 5G", "Samsung F54 5G", "Samsung M52", "Samsung M54", "Samsung M53"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung M55 5G কম্বো (OLED)", models: ["Samsung M55 5G", "Samsung F55 5G", "Samsung C55 5G", "Samsung M55s 5G", "Samsung M56 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung S20 FE কম্বো (OLED)", models: ["Samsung S20 FE", "Samsung S20 FE 4G", "Samsung S20 FE 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung A06 5G কম্বো", models: ["Samsung A06 5G", "Samsung A06 4G", "Samsung F06 5G", "Samsung M06 5G", "Samsung A066B", "Samsung E066B", "Samsung M066B"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi Note 10 Pro OLED ইউনিভার্সাল কম্বো", models: ["Redmi Note 10 Pro", "Redmi Note 10 Pro Max", "Redmi Note 11 Pro 4G", "Redmi Note 11 Pro 5G", "POCO X4 Pro 5G", "Redmi Note 11 Pro+"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi A1 New কম্বো", models: ["Redmi A1", "Poco C50", "Redmi A1 Plus", "Redmi A2", "Redmi A2 New", "Redmi A2 Plus"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi 10 Prime কম্বো", models: ["Redmi 10 Prime", "Redmi 10 4G", "Redmi Note 11 4G", "Mi 10 4G Global"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi 9 কম্বো", models: ["Redmi 9", "Redmi 9 Prime", "Poco M2"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi Note 11 4G কম্বো", models: ["Redmi Note 11 4G", "Poco M4 Pro 4G", "Redmi Note 11", "Redmi Note 11S", "Redmi Note 12S", "Redmi Note 11 5G", "Redmi Note 11T 5G", "Redmi Note 11S 5G", "Poco M4 Pro 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Poco C55 কম্বো", models: ["Poco C55", "Redmi 12C", "Poco C40", "Redmi 10", "Redmi 10C", "Redmi 10 Power", "Redmi 11A"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi 5A কম্বো", models: ["Redmi 5A", "Redmi Go"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi 6A কম্বো", models: ["Redmi 6A", "Redmi 6"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi 9A কম্বো", models: ["Redmi 9A", "Redmi 9AT", "Redmi 9A Sport", "Redmi 9i Sport", "Mi 10A", "Redmi 9C", "Poco C3", "Poco C31", "Redmi 9i", "Redmi 10A"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi 12 5G কম্বো", models: ["Redmi 12 5G", "Redmi 12 4G", "Redmi 13 4G", "Redmi 13 5G", "Redmi 13X 4G", "Poco M6 Pro 5G", "Poco M6 Plus 5G", "Poco M6 4G", "Redmi Note 12R", "Redmi Note 13R", "Redmi 12 New"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi 9 Power কম্বো", models: ["Redmi 9 Power", "Poco M3", "Redmi Note 9 4G", "Redmi 9T"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi Note 9 Pro কম্বো", models: ["Redmi Note 9 Pro", "Redmi Note 9 Pro Max", "Poco M2 Pro", "Redmi Note 10 Lite"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi 7 কম্বো", models: ["Redmi 7", "Redmi Y3"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi Note 10T 5G কম্বো", models: ["Redmi Note 10T 5G", "Redmi Note 10 5G", "Redmi Note 11 SE", "Poco M3 Pro 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi Note 11E কম্বো", models: ["Redmi Note 11E", "Poco M4 5G", "Redmi 11R", "Mi 10 5G", "Redmi 11 Prime", "Poco M5", "Redmi Prime 5G", "Redmi 10 5G", "Redmi Note 11R", "Redmi Note 11 Prime 4G"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi Note 13 4G / Note 14 কম্বো", models: ["Redmi Note 13 4G", "Redmi Note 14 5G", "Redmi Note 14 4G", "Poco M7 Pro 5G", "Redmi 15 4G"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi Note 7 কম্বো", models: ["Redmi Note 7", "Redmi Note 7 Pro", "Redmi Note 7S"] },
+        { itemType: "ডিসপ্লে", comboName: "Poco X3 কম্বো", models: ["Poco X3", "Mi 10i", "Redmi Note 9 Pro 5G", "Poco X3 Pro"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi 13C 4G কম্বো", models: ["Redmi 13C 4G", "Redmi 13C 5G", "Redmi 13C", "Poco M6 5G", "Poco C65"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi A3 New / A5 কম্বো", models: ["Redmi A3", "Redmi A3 New", "Poco C61", "Redmi A3X", "Redmi A5 4G", "Poco C71"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi Note 12 4G কম্বো", models: ["Redmi Note 12 4G", "Redmi Note 12 5G", "Poco X5 5G", "Redmi Note 12"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi Note 10 Pro কম্বো", models: ["Redmi Note 10 Pro", "Redmi Note 10 Pro Max", "Redmi Note 11 Pro 4G", "Redmi Note 11 Pro 5G", "Poco X4 Pro 5G", "Mi 11i 5G", "Redmi Note 11 Pro Plus"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi Note 12 Pro কম্বো", models: ["Redmi Note 12 Pro", "Redmi Note 12 Pro Plus", "Poco X5 Pro"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi Note 13 কম্বো", models: ["Redmi Note 13", "Redmi Note 14"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi S2 কম্বো", models: ["Redmi S2", "Redmi Y2"] },
+        { itemType: "ডিসপ্লে", comboName: "iQOO 5 5G কম্বো", models: ["iQOO 5 5G", "iQOO Z5 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi 14C / Poco C75 কম্বো", models: ["Redmi 14C", "Redmi 14R", "Redmi A4", "Redmi A3 Pro", "Poco C75", "Redmi 14 New", "Redmi 15C"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi 11X Pro কম্বো", models: ["Redmi 11X Pro", "Redmi 11i", "Poco F3", "Poco F4", "Poco F3 Pro", "Redmi K40", "Redmi K40 Pro", "Redmi K40 Pro Plus", "Redmi K40s", "Mi 11x"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi K20 কম্বো", models: ["Redmi K20", "Redmi K20 Pro", "Mi 9T", "Mi 9T Pro"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi K30s কম্বো", models: ["Redmi K30s", "Mi 10T", "Mi 10T Pro"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi K60 কম্বো", models: ["Redmi K60", "Redmi K60 Pro", "Poco F5 Pro"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi Note 10 4G কম্বো", models: ["Redmi Note 10 4G", "Redmi Note 10S 4G", "Redmi Note 11 SE 4G", "Poco M5s"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi Note 13 Pro 5G / Poco X6 কম্বো", models: ["Redmi Note 13 Pro 5G", "Redmi K70E", "Poco X6 5G", "Poco X6 Pro 5G", "Poco X7 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi 8 কম্বো", models: ["Redmi 8", "Redmi 8A", "Redmi 8A Dual"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi 6 Pro কম্বো", models: ["Redmi 6 Pro", "Redmi A2 Lite"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi A2 কম্বো", models: ["Redmi A2", "Redmi 6X"] },
+        { itemType: "ডিসপ্লে", comboName: "Poco F5 কম্বো", models: ["Poco F5", "Redmi Note 12 Turbo", "Redmi Note 13 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi K50 কম্বো", models: ["Redmi K50", "Redmi K50 Pro", "Redmi K60E"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi 11T কম্বো", models: ["Redmi 11T", "Redmi 11T Pro"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi 11 Lite 5G কম্বো", models: ["Redmi 11 Lite 5G", "Redmi 11 Lite", "Redmi 11 Lite 4G", "Redmi 11 Lite NE"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi 13T কম্বো", models: ["Redmi 13T", "Redmi 13T Pro", "Redmi K60 Ultra"] },
+        { itemType: "ডিসপ্লে", comboName: "Poco X2 কম্বো", models: ["Poco X2", "Poco X2 Pro", "Redmi K30", "Redmi K30i", "Poco F2"] },
+        { itemType: "ডিসপ্লে", comboName: "Google Pixel 3XL কম্বো (OLED)", models: ["Google Pixel 3 XL", "Pixel 3 XL"] },
+        { itemType: "ডিসপ্লে", comboName: "Motorola G8 Power কম্বো", models: ["Motorola Moto G Power", "XT2041", "Moto G Fast"] },
+        { itemType: "ডিসপ্লে", comboName: "Nokia 5.3 কম্বো", models: ["Nokia 5.3", "Nokia 3.4", "Nokia 6.2", "Nokia 7.2"] },
+        { itemType: "ডিসপ্লে", comboName: "OnePlus 7T কম্বো (OLED)", models: ["OnePlus 7T", "OnePlus 7 Pro", "OnePlus 7"] },
+        { itemType: "ডিসপ্লে", comboName: "iPhone 7 কম্বো", models: ["iPhone 7", "iPhone 8", "iPhone SE 2020", "iPhone 6S", "iPhone SE 2022"] },
+        { itemType: "ডিসপ্লে", comboName: "Mi A3 কম্বো (OLED)", models: ["Mi A3", "Xiaomi CC9e"] },
+        { itemType: "ডিসপ্লে", comboName: "Mi Note 10 Lite কম্বো (Curve OLED)", models: ["Mi Note 10 Lite", "Mi CC9 Pro"] },
+        { itemType: "ডিসপ্লে", comboName: "Mi 11 কম্বো (Curve OLED)", models: ["Mi 11", "Xiaomi 12X"] },
+        { itemType: "ডিসপ্লে", comboName: "Mi 10T Lite কম্বো", models: ["Mi 10T Lite", "Redmi Note 9 Pro 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Poco F1 কম্বো", models: ["Poco F1", "Xiaomi Pocophone F1"] },
+        { itemType: "ডিসপ্লে", comboName: "Oppo A1k কম্বো", models: ["Oppo A1k", "Realme C2"] },
+        { itemType: "ডিসপ্লে", comboName: "Nokia C20 Plus কম্বো", models: ["Nokia C20 Plus", "Nokia C10", "Nokia C01 Plus"] },
+        { itemType: "ডিসপ্লে", comboName: "Tecno Spark 6 Air কম্বো", models: ["Tecno Spark 6 Air", "Tecno Pouvoir 4", "Tecno Spark 5 Air"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix Zero 8 কম্বো", models: ["Infinix Zero 8", "Infinix Zero 8i"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung S10e কম্বো (OLED)", models: ["Samsung Galaxy S10e", "Samsung G970"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung Note 10 Plus কম্বো (OLED)", models: ["Samsung Galaxy Note 10+", "Samsung N975"] },
+        { itemType: "ডিসপ্লে", comboName: "Walton Primo H10 কম্বো", models: ["Walton Primo H10", "Primo H9 Pro"] },
+        { itemType: "ডিসপ্লে", comboName: "Walton Primo E12 কম্বো", models: ["Walton Primo E12", "Primo E10"] },
+        { itemType: "ডিসপ্লে", comboName: "Motorola Moto G8 Plus কম্বো", models: ["Motorola Moto G8 Plus", "Moto G8 Play"] },
+        { itemType: "ডিসপ্লে", comboName: "Nokia G21 কম্বো", models: ["Nokia G21", "Nokia G11"] },
+        { itemType: "ডিসপ্লে", comboName: "Symphony Z45 / Z47 / Z50 কম্বো", models: ["Symphony Z45", "Symphony Z47", "Symphony Z50", "Symphony Z60"] },
+        { itemType: "ডিসপ্লে", comboName: "Symphony Z32 / Z33 / Z35 কম্বো", models: ["Symphony Z32", "Symphony Z33", "Symphony Z35"] },
+        { itemType: "ডিসপ্লে", comboName: "Symphony i72 / i75 / i80 কম্বো", models: ["Symphony i72", "Symphony i75", "Symphony i80"] },
+        { itemType: "ডিসপ্লে", comboName: "Walton NexG N7 / N8 / N9 কম্বো", models: ["Walton NexG N7", "Walton NexG N8", "Walton NexG N9"] },
+        { itemType: "ডিসপ্লে", comboName: "iPhone X / XS / 11 Pro OLED কম্বো", models: ["iPhone X", "iPhone XS", "iPhone 11 Pro"] },
+        { itemType: "ডিসপ্লে", comboName: "iPhone XR / 11 LCD কম্বো", models: ["iPhone XR", "iPhone 11"] },
+        { itemType: "ডিসপ্লে", comboName: "iPhone 12 / 12 Pro OLED কম্বো", models: ["iPhone 12", "iPhone 12 Pro"] },
+        { itemType: "ডিসপ্লে", comboName: "iPhone 13 / 14 OLED কম্বো", models: ["iPhone 13", "iPhone 14"] },
+        { itemType: "ডিসপ্লে", comboName: "Google Pixel 6a / 7a OLED কম্বো", models: ["Google Pixel 6a", "Google Pixel 7a"] },
+        { itemType: "ডিসপ্লে", comboName: "Honor X7a / X7b / X8a কম্বো", models: ["Honor X7a", "Honor X7b", "Honor X8a"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung Galaxy A21s কম্বো", models: ["Samsung A21s", "Samsung Galaxy A21s", "SM-A217F", "SM-A217M"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung Galaxy A31 কম্বো (OLED)", models: ["Samsung A31", "Samsung Galaxy A31", "SM-A315F"] },
+        { itemType: "ডিসপ্লে", comboName: "Samsung Galaxy A05 কম্বো", models: ["Samsung A05", "Samsung Galaxy A05", "SM-A055F"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi Note 8 / Note 8T কম্বো", models: ["Redmi Note 8", "Redmi Note 8T", "Redmi Note 8 2021"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi Note 8 Pro কম্বো", models: ["Redmi Note 8 Pro", "Redmi Note 8 Pro Global"] },
+        { itemType: "ডিসপ্লে", comboName: "Redmi Note 13 Pro 4G / Note 14 Pro 4G OLED কম্বো", models: ["Redmi Note 13 Pro 4G", "Redmi Note 14 Pro 4G", "Poco M6 Pro 4G"] },
+        { itemType: "ডিসপ্লে", comboName: "Realme 7 5G / V5 5G কম্বো", models: ["Realme 7 5G", "Realme V5 5G", "Realme Narzo 30 Pro 5G"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo Y12s / Y20s [G] কম্বো", models: ["Vivo Y12s", "Vivo Y20s [G]", "Vivo Y20s", "Vivo Y12G"] },
+        { itemType: "ডিসপ্লে", comboName: "Vivo V25 5G / V25e 5G OLED কম্বো", models: ["Vivo V25 5G", "Vivo V25e 5G", "Vivo S15", "Vivo iQOO Neo 6"] },
+        { itemType: "ডিসপ্লে", comboName: "Tecno Spark 20 Pro / Spark 20 Pro+ কম্বো", models: ["Tecno Spark 20 Pro", "Tecno Spark 20 Pro+", "KJ7", "KJ6"] },
+        { itemType: "ডিসপ্লে", comboName: "Infinix Hot 30 / Hot 30 5G কম্বো", models: ["Infinix Hot 30", "Infinix Hot 30 5G", "X6831", "X6832"] },
+        { itemType: "ডিসপ্লে", comboName: "Itel P55 5G / A70 / P65 কম্বো", models: ["Itel P55 5G", "Itel A70", "Itel P65", "A665L"] }
+      ],
+      batteryCombos: [
+        { itemType: "ব্যাটারি", batteryCode: "EB-BG360BBE", models: ["Samsung J2 (2015) J200", "Samsung J5 (2015) J500"] },
+        { itemType: "ব্যাটারি", batteryCode: "EB-BG530CBE", models: ["Samsung J2 Prime G532", "Samsung Grand Prime G530"] },
+        { itemType: "ব্যাটারি", batteryCode: "EB-BJ200CBE", models: ["Samsung J2 (2016) J210", "Samsung J2 Pro (2018) J250"] },
+        { itemType: "ব্যাটারি", batteryCode: "BP-5000L", models: ["Walton Primo RX8", "Primo S7 Pro", "Primo RX9"] },
+        { itemType: "ব্যাটারি", batteryCode: "BL242", models: ["Walton Primo H8", "Primo H9"] },
+        { itemType: "ব্যাটারি", batteryCode: "JC40", models: ["Motorola Moto G Power", "Moto G Fast", "XT2041"] },
+        { itemType: "ব্যাটারি", batteryCode: "JZ30", models: ["Motorola Moto G7 Power", "Moto E5 Plus"] },
+        { itemType: "ব্যাটারি", batteryCode: "BG7", models: ["Vivo Y11", "Vivo Y12", "Vivo Y15 2019", "Vivo Y17", "Vivo U10", "Vivo Z1 Pro"] },
+        { itemType: "ব্যাটারি", batteryCode: "BO8", models: ["Vivo Y50", "Vivo Y30", "Vivo Y31", "Vivo Y51", "Vivo Y52s", "Vivo Y73s", "Vivo Y20i", "Vivo Y31s", "Vivo Y76"] },
+        { itemType: "ব্যাটারি", batteryCode: "BE5", models: ["Vivo Y81", "Vivo Y83", "Vivo Y83 Pro", "Vivo Y81i", "Vivo V11i", "Vivo V15 Pro", "Vivo Y97"] },
+        { itemType: "ব্যাটারি", batteryCode: "BG1", models: ["Vivo V15", "Vivo V15 Pro"] },
+        { itemType: "ব্যাটারি", batteryCode: "BF3", models: ["Vivo Y90", "Vivo Y90i", "Vivo Y93s", "Vivo Y91i", "Vivo Y93", "Vivo Y95", "Vivo Y91", "Vivo Y91c"] },
+        { itemType: "ব্যাটারি", batteryCode: "BB2", models: ["Vivo V5s", "Vivo Y66", "Vivo Y66i", "Vivo Y67", "Vivo Y67L", "Vivo V5 Lite", "Vivo Y69"] },
+        { itemType: "ব্যাটারি", batteryCode: "B05", models: ["Vivo Y20", "Vivo Y12s", "Vivo Y20a", "Vivo Y20g", "Vivo Y20i"] },
+        { itemType: "ব্যাটারি", batteryCode: "BF0", models: ["Vivo V11", "Vivo V11 Pro"] },
+        { itemType: "ব্যাটারি", batteryCode: "BB1", models: ["Vivo Y55", "Vivo Y55a", "Vivo Y55L", "Vivo V3", "Vivo Y55s"] },
+        { itemType: "ব্যাটারি", batteryCode: "BW1", models: ["Vivo T2x 5G", "Vivo Y56 5G", "Vivo Y02"] },
+        { itemType: "ব্যাটারি", batteryCode: "BS7", models: ["Vivo Y16", "Vivo Y01", "Vivo Y15a", "Vivo Y15s", "Vivo Y02t"] },
+        { itemType: "ব্যাটারি", batteryCode: "BN8", models: ["Vivo V20", "Vivo V20 Pro", "Vivo S7"] },
+        { itemType: "ব্যাটারি", batteryCode: "BT6", models: ["Vivo T1 5G", "iQOO Z6 5G"] },
+        { itemType: "ব্যাটারি", batteryCode: "BK6", models: ["Vivo V17", "Vivo V19"] },
+        { itemType: "ব্যাটারি", batteryCode: "BH0", models: ["Vivo V17 Neo", "Vivo S1", "Vivo Y7s"] },
+        { itemType: "ব্যাটারি", batteryCode: "BK3", models: ["Vivo S1 Pro", "Vivo Y9s", "Vivo S1"] },
+        { itemType: "ব্যাটারি", batteryCode: "BG2", models: ["Vivo V15 1819", "Vivo Y12"] },
+        { itemType: "ব্যাটারি", batteryCode: "BG5", models: ["Vivo X27", "Vivo X27a"] },
+        { itemType: "ব্যাটারি", batteryCode: "BB3", models: ["Vivo X9L", "Vivo X9", "Vivo X9 Plus", "Vivo V5 Plus"] },
+        { itemType: "ব্যাটারি", batteryCode: "BD1", models: ["Vivo X20", "Vivo X20a"] },
+        { itemType: "ব্যাটারি", batteryCode: "BD5", models: ["Vivo V7", "Vivo Y75", "Vivo Y75a"] },
+        { itemType: "ব্যাটারি", batteryCode: "BD9", models: ["Vivo V9", "Vivo V9 Youth", "Vivo Y85", "Vivo Z1"] },
+        { itemType: "ব্যাটারি", batteryCode: "BC9", models: ["Vivo V7 Plus", "Vivo Y79", "Vivo Y79a"] },
+        { itemType: "ব্যাটারি", batteryCode: "BB9", models: ["Vivo V5", "Vivo Y66", "Vivo Y69"] },
+        { itemType: "ব্যাটারি", batteryCode: "BA7", models: ["Vivo V3", "Vivo Y55"] },
+        { itemType: "ব্যাটারি", batteryCode: "EB-BA505ABU", models: ["Samsung A50", "Samsung A30", "Samsung A50s", "Samsung A30s", "Samsung M30"] },
+        { itemType: "ব্যাটারি", batteryCode: "EB-BM215ABY", models: ["Samsung M21", "Samsung M31", "Samsung M30s", "Samsung F41"] },
+        { itemType: "ব্যাটারি", batteryCode: "BLP727", models: ["Realme 5", "Realme C3", "Oppo A5 2020", "Oppo A9 2020", "Realme 5i", "Realme 5s"] },
+        { itemType: "ব্যাটারি", batteryCode: "BN56", models: ["Redmi Note 9", "Redmi Note 9S", "Redmi Note 9 Pro", "Redmi Note 9 Pro Max", "Poco M2 Pro"] },
+        { itemType: "ব্যাটারি", batteryCode: "BN51", models: ["Poco M3", "Redmi 9 Power", "Redmi Note 9 4G", "Redmi 9T"] },
+        { itemType: "ব্যাটারি", batteryCode: "BN46", models: ["Redmi Note 8", "Redmi 7"] },
+        { itemType: "ব্যাটারি", batteryCode: "BN44", models: ["Redmi 5 Plus", "Redmi Note 5"] },
+        { itemType: "ব্যাটারি", batteryCode: "BN57", models: ["Redmi 9", "Redmi 9 Prime", "Poco M2"] },
+        { itemType: "ব্যাটারি", batteryCode: "BN54", models: ["Redmi Note 10", "Redmi Note 10S", "Poco M5s"] },
+        { itemType: "ব্যাটারি", batteryCode: "BP51", models: ["Redmi Note 12 4G", "Redmi Note 12 5G", "Poco X5 5G"] },
+        { itemType: "ব্যাটারি", batteryCode: "BP41", models: ["Redmi 12 4G", "Redmi 12 5G", "Redmi 13C", "Poco C65"] },
+        { itemType: "ব্যাটারি", batteryCode: "BLP741", models: ["OnePlus 7", "OnePlus 7T"] },
+        { itemType: "ব্যাটারি", batteryCode: "EB-BG973ABU", models: ["Samsung Galaxy S10"] },
+        { itemType: "ব্যাটারি", batteryCode: "BLP845", models: ["Realme 8 5G", "Realme 8s 5G", "Realme Narzo 30 5G"] },
+        { itemType: "ব্যাটারি", batteryCode: "BLP807", models: ["Realme 7 Pro", "Realme 8", "Realme 8 Pro"] },
+        { itemType: "ব্যাটারি", batteryCode: "BL-T39", models: ["Oppo A5 2020", "Oppo A9 2020", "Realme 5", "Realme 5i"] },
+        { itemType: "ব্যাটারি", batteryCode: "BLP839", models: ["Oppo Reno 6", "Oppo F19 Pro+", "Realme X7 Pro"] },
+        { itemType: "ব্যাটারি", batteryCode: "BLP923", models: ["Realme C55", "Realme C53", "Realme C51", "Realme Note 50"] },
+        { itemType: "ব্যাটারি", batteryCode: "TLP038B1", models: ["Alcatel 1S 2019", "Alcatel 3 2019"] },
+        { itemType: "ব্যাটারি", batteryCode: "TLP029A1", models: ["Alcatel A3", "Alcatel Pop 4S"] },
+        { itemType: "ব্যাটারি", batteryCode: "BL-T36", models: ["LG G7 ThinQ", "LG G7 One"] },
+        { itemType: "ব্যাটারি", batteryCode: "EB-BG988ABY", models: ["Samsung Galaxy S20 Ultra"] },
+        { itemType: "ব্যাটারি", batteryCode: "EB-BA715ABY", models: ["Samsung Galaxy A71"] },
+        { itemType: "ব্যাটারি", batteryCode: "EB-BA125ABY", models: ["Samsung A12", "Samsung M12", "Samsung F12", "Samsung A02"] },
+        { itemType: "ব্যাটারি", batteryCode: "EB-BA156ABY", models: ["Samsung A15 4G", "Samsung A15 5G", "Samsung F15", "Samsung M15"] },
+        { itemType: "ব্যাটারি", batteryCode: "BL-49FX", models: ["Tecno Spark 7", "Infinix Smart 5", "Itel Vision 1 Plus"] },
+        { itemType: "ব্যাটারি", batteryCode: "BL-39GT", models: ["Tecno Spark 4", "Infinix Hot 8", "Tecno Camon 12"] },
+        { itemType: "ব্যাটারি", batteryCode: "BL-50CT", models: ["Infinix Smart 7", "Tecno Spark 10", "Itel A60", "Itel P40"] },
+        { itemType: "ব্যাটারি", batteryCode: "BL-50UT", models: ["Infinix Smart 8", "Tecno Spark 20", "Infinix Hot 40i", "Itel P55"] },
+        { itemType: "ব্যাটারি", batteryCode: "BL-50XT", models: ["Infinix Hot 50 5G", "Infinix Smart 9", "Tecno Spark 30", "Itel A80", "Itel P65"] },
+        { itemType: "ব্যাটারি", batteryCode: "BT42", models: ["Walton Primo EF9", "Primo GF7"] },
+        { itemType: "ব্যাটারি", batteryCode: "EB-BA105ABU", models: ["Samsung A10", "Samsung A10s", "Samsung M10"] },
+        { itemType: "ব্যাটারি", batteryCode: "EB-BA026ABY", models: ["Samsung A02s", "Samsung A03", "Samsung A03s", "Samsung A04", "Samsung A04e"] },
+        { itemType: "ব্যাটারি", batteryCode: "EB-BA136ABY", models: ["Samsung A13 4G", "Samsung A13 5G", "Samsung A23 4G", "Samsung A23 5G", "Samsung A04s"] },
+        { itemType: "ব্যাটারি", batteryCode: "EB-BA146ABY", models: ["Samsung A14 4G", "Samsung A14 5G", "Samsung A05", "Samsung A05s"] },
+        { itemType: "ব্যাটারি", batteryCode: "EB-BA526ABY", models: ["Samsung A52 4G", "Samsung A52 5G", "Samsung A53 5G"] },
+        { itemType: "ব্যাটারি", batteryCode: "EB-BA546ABY", models: ["Samsung A54 5G", "Samsung A55 5G", "Samsung A34 5G", "Samsung A35 5G"] },
+        { itemType: "ব্যাটারি", batteryCode: "BN41 / BN48", models: ["Redmi Note 4", "Redmi Note 4X", "Redmi Note 6 Pro"] },
+        { itemType: "ব্যাটারি", batteryCode: "BN59", models: ["Redmi 9A", "Redmi 9C", "Redmi 9i", "Redmi 10A", "Poco C3", "Poco C31"] },
+        { itemType: "ব্যাটারি", batteryCode: "BN5A / BN5C / BN5D", models: ["Redmi 10", "Redmi 10 Prime", "Redmi 10C", "Redmi 12C", "Poco C40", "Poco C55"] },
+        { itemType: "ব্যাটারি", batteryCode: "BN5E / BN5J", models: ["Redmi A1", "Redmi A1 Plus", "Redmi A2", "Redmi A2 Plus", "Poco C50"] },
+        { itemType: "ব্যাটারি", batteryCode: "BP42 / BP43", models: ["Redmi Note 11", "Redmi Note 11S", "Redmi Note 13 4G", "Redmi Note 13 5G"] },
+        { itemType: "ব্যাটারি", batteryCode: "BLP673 / BLP681", models: ["Oppo A3s", "Oppo A5", "Realme 2", "Realme C1", "Realme C2", "Oppo A1k"] },
+        { itemType: "ব্যাটারি", batteryCode: "BLP729", models: ["Oppo A5s", "Oppo A7", "Oppo A12", "Realme 3", "Realme 3i"] },
+        { itemType: "ব্যাটারি", batteryCode: "BLP711 / BLP721", models: ["Oppo F11", "Oppo F11 Pro", "Oppo A31"] },
+        { itemType: "ব্যাটারি", batteryCode: "BLP793 / BLP805 / BLP877", models: ["Realme C11", "Realme C12", "Realme C15", "Oppo A15", "Oppo A15s", "Realme C20", "Realme C21", "Realme C25"] },
+        { itemType: "ব্যাটারি", batteryCode: "BLP883", models: ["Realme C30", "Realme C31", "Realme C33", "Realme C35", "Oppo A16", "Oppo A17", "Oppo A18"] },
+        { itemType: "ব্যাটারি", batteryCode: "BLP915 / BLP955 / BLPA03", models: ["Oppo A38", "Oppo A57", "Oppo A58", "Oppo A60", "Oppo A78", "Realme C61", "Realme C63", "Realme C65", "Realme C75"] },
+        { itemType: "ব্যাটারি", batteryCode: "BL-49ET / BL-49HT / BL-49JT / BL-49KT / BL-49PT", models: ["Infinix Hot 10", "Infinix Hot 11", "Infinix Hot 12", "Infinix Note 10", "Infinix Note 11", "Infinix Note 12", "Tecno Spark 6", "Tecno Spark 8", "Tecno Spark 9", "Tecno Pop 5", "Tecno Pova 2", "Tecno Pova 3", "Tecno Camon 16", "Tecno Camon 18", "Tecno Camon 19", "Tecno Camon 20"] },
+        { itemType: "ব্যাটারি", batteryCode: "BL-5C / BL-4C / BL-5CB", models: ["Nokia 1110", "Nokia 1200", "Nokia 1280", "Nokia 105", "Nokia 106", "Nokia 110", "Symphony Button", "Walton Button", "Itel Button"] },
+        { itemType: "ব্যাটারি", batteryCode: "EB-B130AE / AB463446BU", models: ["Samsung Guru 1200", "Samsung E1200", "Samsung E1205", "Samsung B110E", "Samsung B310E"] },
+        { itemType: "ব্যাটারি", batteryCode: "EB-BA217ABY", models: ["Samsung A21s", "Samsung Galaxy A21s", "SM-A217F"] },
+        { itemType: "ব্যাটারি", batteryCode: "EB-BA315ABY", models: ["Samsung A31", "Samsung Galaxy A31", "SM-A315F"] },
+        { itemType: "ব্যাটারি", batteryCode: "BN52", models: ["Redmi Note 8 Pro"] },
+        { itemType: "ব্যাটারি", batteryCode: "BM53", models: ["Redmi Note 9 4G", "Redmi 9 Power", "Poco M3"] },
+        { itemType: "ব্যাটারি", batteryCode: "BLP875", models: ["Oppo A57 4G", "Oppo A77 4G", "Oppo A78 4G"] },
+        { itemType: "ব্যাটারি", batteryCode: "BL-49DT", models: ["Tecno Spark 10 Pro", "Tecno Camon 20", "Tecno Spark 20 Pro"] }
+      ]
     };
 
     let currentCategory = 'display';
@@ -1015,159 +731,133 @@
     const stylishLoader = document.getElementById('stylish-loader');
     const searchPanel = document.getElementById('search-panel');
     const glassComingSoon = document.getElementById('glass-coming-soon');
-
-    // প্রায় ২ সেকেন্ড অ্যানিমেশন লোডিং
     const LOADER_DURATION_MS = 2000;
 
     navButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            navButtons.forEach(btn => btn.classList.remove('active'));
-            this.classList.add('active');
-            
-            currentCategory = this.getAttribute('data-category');
-            stylishLoader.style.display = 'none';
-
-            if (currentCategory === 'glass') {
-                searchPanel.style.display = 'none';
-                glassComingSoon.style.display = 'block';
-                return;
-            }
-
-            glassComingSoon.style.display = 'none';
-            searchPanel.style.display = 'block';
-
-            const labelText = currentCategory === 'display' ? 'ডিসপ্লে' : 'ব্যাটারি';
-            resultsTitle.textContent = labelText + " অনুসন্ধান ফলাফল";
-            
-            searchInput.value = '';
-            searchInput.placeholder = currentCategory === 'display'
-                ? 'ডিসপ্লে বা ফোনের মডেল দিয়ে সার্চ করুন...'
-                : 'ব্যাটারি কোড বা ফোনের মডেল দিয়ে সার্চ করুন...';
-            
-            resultsContent.innerHTML = `<p class="initial-message"><i class="fas fa-search"></i> ${labelText} বা ফোনের মডেল লিখে সার্চ করুন—কতগুলো ফোনে কানেক্ট হবে তা দেখতে পাবেন।</p>`;
-        });
+      button.addEventListener('click', function() {
+        navButtons.forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+        currentCategory = this.getAttribute('data-category');
+        stylishLoader.style.display = 'none';
+        if (currentCategory === 'glass') {
+          searchPanel.style.display = 'none';
+          glassComingSoon.style.display = 'block';
+          return;
+        }
+        glassComingSoon.style.display = 'none';
+        searchPanel.style.display = 'block';
+        const labelText = currentCategory === 'display' ? 'ডিসপ্লে' : 'ব্যাটারি';
+        resultsTitle.textContent = labelText + " অনুসন্ধান ফলাফল";
+        searchInput.value = '';
+        searchInput.placeholder = currentCategory === 'display' ? 'ডিসপ্লে বা ফোনের মডেল দিয়ে সার্চ করুন...' : 'ব্যাটারি কোড বা ফোনের মডেল দিয়ে সার্চ করুন...';
+        resultsContent.innerHTML = `<p class="initial-message"><i class="fas fa-search"></i> ${labelText} বা ফোনের মডেল লিখে সার্চ করুন—কতগুলো ফোনে কানেক্ট হবে তা দেখতে পাবেন।</p>`;
+      });
     });
-    
+
     searchButton.addEventListener('click', startSearchProcess);
     searchInput.addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') {
-            startSearchProcess();
-        }
+      if (e.key === 'Enter') startSearchProcess();
     });
-    
+
     function startSearchProcess() {
-        const query = searchInput.value.trim();
-        if (!query) {
-            resultsContent.innerHTML = '<p class="error-message"><i class="fas fa-exclamation-circle"></i> অনুসন্ধানের জন্য একটি মডেল বা ব্যাটারি কোড লিখুন।</p>';
-            return;
-        }
-
-        if (typeof window.logAppSearch === 'function') {
-            window.logAppSearch(currentCategory, query);
-        }
-
-        // বাটনে কোনো লোডিং থাকবে না; শুধু স্টাইলিশ লোডার দেখাবে
-        stylishLoader.style.display = 'flex';
-        resultsContent.innerHTML = '';
-
-        setTimeout(() => {
-            stylishLoader.style.display = 'none';
-            performSearch(query);
-        }, LOADER_DURATION_MS);
+      const query = searchInput.value.trim();
+      if (!query) {
+        resultsContent.innerHTML = '<p class="error-message"><i class="fas fa-exclamation-circle"></i> অনুসন্ধানের জন্য একটি মডেল বা ব্যাটারি কোড লিখুন।</p>';
+        return;
+      }
+      if (typeof window.logAppSearch === 'function') {
+        window.logAppSearch(currentCategory, query);
+      }
+      stylishLoader.style.display = 'flex';
+      resultsContent.innerHTML = '';
+      setTimeout(() => {
+        stylishLoader.style.display = 'none';
+        performSearch(query);
+      }, LOADER_DURATION_MS);
     }
 
     function escapeHtml(text) {
-        return String(text)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function performSearch(query) {
-        const lowerCaseQuery = query.toLowerCase();
-        const list = currentCategory === 'display' ? DB.displayCombos : DB.batteryCombos;
-        const itemType = currentCategory === 'display' ? 'ডিসপ্লে' : 'ব্যাটারি';
-        const icon = currentCategory === 'display' ? 'fa-tv' : 'fa-battery-full';
-        const results = [];
+      const lowerCaseQuery = query.toLowerCase();
+      const list = currentCategory === 'display' ? DB.displayCombos : DB.batteryCombos;
+      const itemType = currentCategory === 'display' ? 'ডিসপ্লে' : 'ব্যাটারি';
+      const icon = currentCategory === 'display' ? 'fa-tv' : 'fa-battery-full';
+      const results = [];
 
-        list.forEach(combo => {
-            const rawModels = combo.models || [];
-            const batteryCode = combo.batteryCode || '';
-            const comboName = combo.comboName || '';
+      list.forEach(combo => {
+        const rawModels = combo.models || [];
+        const batteryCode = combo.batteryCode || '';
+        const comboName = combo.comboName || '';
+        const isMatchByModel = rawModels.some(model => model.toLowerCase().includes(lowerCaseQuery));
+        const isMatchByCode = batteryCode.toLowerCase().includes(lowerCaseQuery);
+        const isMatchByComboName = comboName.toLowerCase().includes(lowerCaseQuery);
 
-            const isMatchByModel = rawModels.some(model => model.toLowerCase().includes(lowerCaseQuery));
-            const isMatchByCode = batteryCode.toLowerCase().includes(lowerCaseQuery);
-            const isMatchByComboName = comboName.toLowerCase().includes(lowerCaseQuery);
+        if (isMatchByModel || isMatchByCode || isMatchByComboName) {
+          const combinedModels = [...rawModels];
+          const queryAlreadyIncluded = combinedModels.some(m => m.toLowerCase() === lowerCaseQuery) || (batteryCode && batteryCode.toLowerCase() === lowerCaseQuery);
+          if (!queryAlreadyIncluded && !isMatchByComboName) {
+            combinedModels.unshift(query.toUpperCase());
+          }
+          const totalPhones = combinedModels.length;
+          const modelsList = combinedModels.map(m => escapeHtml(m)).join(' • ');
+          const mainTitle = combo.comboName || (combo.batteryCode ? `ব্যাটারি কোড: ${combo.batteryCode}` : 'তথ্য');
 
-            if (isMatchByModel || isMatchByCode || isMatchByComboName) {
-                const combinedModels = [...rawModels];
-                const queryAlreadyIncluded = combinedModels.some(m => m.toLowerCase() === lowerCaseQuery) ||
-                    (batteryCode && batteryCode.toLowerCase() === lowerCaseQuery);
-
-                if (!queryAlreadyIncluded && !isMatchByComboName) {
-                    combinedModels.unshift(query.toUpperCase());
-                }
-
-                const totalPhones = combinedModels.length;
-                const modelsList = combinedModels.map(m => escapeHtml(m)).join(' • ');
-                const mainTitle = combo.comboName || (combo.batteryCode ? `ব্যাটারি কোড: ${combo.batteryCode}` : 'তথ্য');
-
-                results.push(`
-                    <div class="combo-result">
-                        <h3><i class="fas ${icon}"></i> ${escapeHtml(itemType)}: ${escapeHtml(mainTitle)}</h3>
-                        <span class="count-badge"><i class="fas fa-mobile-alt"></i> মোট ${totalPhones}টি ফোনে কানেক্ট হবে</span>
-                        <p class="match-info">সার্চ কিওয়ার্ড: <strong>"${escapeHtml(query.toUpperCase())}"</strong></p>
-                        <div class="compatibility-list">
-                            <strong>সামঞ্জস্যপূর্ণ ফোন মডেল (${totalPhones}টি):</strong><br>
-                            ${modelsList}
-                        </div>
-                    </div>
-                `);
-            }
-        });
-
-        if (results.length > 0) {
-            resultsContent.innerHTML = results.join('');
-        } else {
-            const searchTopic = currentCategory === 'display' ? 'display model compatibility' : 'battery code compatibility';
-            resultsContent.innerHTML = `
-                <p class="not-found-message">
-                    <i class="fas fa-times-circle"></i> দুঃখিত, ডেটাবেসে <strong>${escapeHtml(query.toUpperCase())}</strong> খুঁজে পাওয়া যায়নি।
-                </p>
-                <div style="text-align: center; margin-top: 18px;">
-                    <button id="google-search-btn" class="call-button" style="background-color: var(--google-color); color: white; padding: 12px 22px;">
-                        <i class="fab fa-google"></i> Google এ "${escapeHtml(query)}" খুঁজুন
-                    </button>
-                </div>
-            `;
-            
-            document.getElementById('google-search-btn').addEventListener('click', function() {
-                const googleQuery = encodeURIComponent(query + ' ' + searchTopic);
-                window.open(`https://www.google.com/search?q=${googleQuery}`, '_blank');
-            });
+          results.push(`
+            <div class="combo-result">
+              <h3><i class="fas ${icon}"></i> ${escapeHtml(itemType)}: ${escapeHtml(mainTitle)}</h3>
+              <span class="count-badge"><i class="fas fa-mobile-alt"></i> মোট ${totalPhones}টি ফোনে কানেক্ট হবে</span>
+              <p class="match-info">সার্চ কিওয়ার্ড: <strong>"${escapeHtml(query.toUpperCase())}"</strong></p>
+              <div class="compatibility-list">
+                <strong>সামঞ্জস্যপূর্ণ ফোন মডেল (${totalPhones}টি):</strong><br>
+                ${modelsList}
+              </div>
+            </div>
+          `);
         }
+      });
+
+      if (results.length > 0) {
+        resultsContent.innerHTML = results.join('');
+      } else {
+        const searchTopic = currentCategory === 'display' ? 'display model compatibility' : 'battery code compatibility';
+        resultsContent.innerHTML = `
+          <p class="not-found-message">
+            <i class="fas fa-times-circle"></i> দুঃখিত, ডেটাবেসে <strong>${escapeHtml(query.toUpperCase())}</strong> খুঁজে পাওয়া যায়নি।
+          </p>
+          <div style="text-align: center; margin-top: 18px;">
+            <button id="google-search-btn" class="call-button" style="background-color: var(--google-color); color: white; padding: 12px 22px;">
+              <i class="fab fa-google"></i> Google এ "${escapeHtml(query)}" খুঁজুন
+            </button>
+          </div>
+        `;
+        document.getElementById('google-search-btn').addEventListener('click', function() {
+          const googleQuery = encodeURIComponent(query + ' ' + searchTopic);
+          window.open(`https://www.google.com/search?q=${googleQuery}`, '_blank');
+        });
+      }
     }
+  </script>
 
-    document.addEventListener('DOMContentLoaded', () => {
-        document.getElementById('display-btn').click();
-    });
-</script>
-
-<!-- Firebase Realtime Database লাইভ ইউজার ও ডাউনলোড/ইনস্টল হিস্ট্রি ট্র্যাকার -->
-<script type="module">
+  <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, set, push, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
-        apiKey: "AIzaSyA0ENBfx4W4eFLcckK2XE7dEqXxrIBMJsI",
-        authDomain: "shakil-lcd-app.firebaseapp.com",
-        databaseURL: "https://shakil-lcd-app-default-rtdb.firebaseio.com",
-        projectId: "shakil-lcd-app",
-        storageBucket: "shakil-lcd-app.firebasestorage.app",
-        messagingSenderId: "286657944060",
-        appId: "1:286657944060:web:ae0d3a0f63b33ed1107a79",
-        measurementId: "G-LMH6P4KHF3"
+      apiKey: "AIzaSyA0ENBfx4W4eFLcckK2XE7dEqXxrIBMJsI",
+      authDomain: "shakil-lcd-app.firebaseapp.com",
+      databaseURL: "https://shakil-lcd-app-default-rtdb.firebaseio.com",
+      projectId: "shakil-lcd-app",
+      storageBucket: "shakil-lcd-app.firebasestorage.app",
+      messagingSenderId: "286657944060",
+      appId: "1:286657944060:web:ae0d3a0f63b33ed1107a79",
+      measurementId: "G-LMH6P4KHF3"
     };
 
     const app = initializeApp(firebaseConfig);
@@ -1175,39 +865,38 @@
 
     let userId = localStorage.getItem("shakil_telecom_user_id");
     let isFirstOpen = false;
-
     if (!userId) {
-        userId = "u_" + (crypto.randomUUID ? crypto.randomUUID() : (Date.now() + "_" + Math.random().toString(36).slice(2)));
-        localStorage.setItem("shakil_telecom_user_id", userId);
-        isFirstOpen = true;
+      userId = "u_" + (crypto.randomUUID ? crypto.randomUUID() : (Date.now() + "_" + Math.random().toString(36).slice(2)));
+      localStorage.setItem("shakil_telecom_user_id", userId);
+      isFirstOpen = true;
     }
 
     if (isFirstOpen) {
-        push(ref(db, "install_history"), {
-            userId: userId,
-            device: navigator.userAgent,
-            installedAt: serverTimestamp()
-        });
+      push(ref(db, "install_history"), {
+        userId: userId,
+        device: navigator.userAgent,
+        installedAt: serverTimestamp()
+      });
     }
 
     function syncLiveUser() {
-        set(ref(db, "live_users/" + userId), {
-            lastSeen: serverTimestamp(),
-            device: navigator.userAgent
-        });
+      set(ref(db, "live_users/" + userId), {
+        lastSeen: serverTimestamp(),
+        device: navigator.userAgent
+      });
     }
 
     syncLiveUser();
     setInterval(syncLiveUser, 30000);
 
     window.logAppSearch = function(category, queryText) {
-        push(ref(db, "search_logs"), {
-            userId: userId,
-            category: category,
-            query: queryText,
-            searchedAt: serverTimestamp()
-        });
+      push(ref(db, "search_logs"), {
+        userId: userId,
+        category: category,
+        query: queryText,
+        searchedAt: serverTimestamp()
+      });
     };
-</script>
+  </script>
 </body>
 </html>
